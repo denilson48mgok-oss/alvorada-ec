@@ -1,15 +1,15 @@
 ---
-import '@fontsource/barlow-condensed/700.css';
-import '@fontsource/barlow-condensed/800.css';
-import '@fontsource/newsreader/400.css';
-import '@fontsource/newsreader/400-italic.css';
-import '@fontsource/newsreader/500.css';
-import '@fontsource/newsreader/500-italic.css';
-import '@fontsource/dm-sans/400.css';
-import '@fontsource/dm-sans/500.css';
-import '@fontsource/dm-sans/700.css';
-import '@fontsource/jetbrains-mono/400.css';
-import '@fontsource/jetbrains-mono/500.css';
+import '@fontsource/barlow-condensed/latin-700.css';
+import '@fontsource/barlow-condensed/latin-800.css';
+import '@fontsource/newsreader/latin-400.css';
+import '@fontsource/newsreader/latin-400-italic.css';
+import '@fontsource/newsreader/latin-500.css';
+import '@fontsource/newsreader/latin-500-italic.css';
+import '@fontsource/dm-sans/latin-400.css';
+import '@fontsource/dm-sans/latin-500.css';
+import '@fontsource/dm-sans/latin-700.css';
+import '@fontsource/jetbrains-mono/latin-400.css';
+import '@fontsource/jetbrains-mono/latin-500.css';
 import '../styles/reset.css';
 import '../styles/tokens.css';
 import '../styles/layout.css';
@@ -36,7 +36,6 @@ const {
 
 const absolute = (path: string) => (Astro.site ? new URL(withBase(path), Astro.site).toString() : withBase(path));
 const canonical = absolute(canonicalPath);
-// [PENDENTE] public/og-alvorada.png (1200x630) ainda não existe.
 const ogImage = absolute('og-alvorada.png');
 
 const schemaOrg = {

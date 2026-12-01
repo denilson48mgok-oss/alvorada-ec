@@ -1,0 +1,215 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ArchDivider from '../components/ArchDivider.astro';
+import LivroSumulas from '../components/LivroSumulas.astro';
+import MemorialHall from '../components/MemorialHall.astro';
+import { withBase } from '../utils/url';
+import clubeData from '../data/clube.json';
+import diretoriaData from '../data/diretoria.json';
+import type { Clube, Diretoria } from '../data/types';
+
+const clube = clubeData as Clube;
+const diretoria = diretoriaData as Diretoria;
+---
+
+<BaseLayout
+  title={`Memorial e Acervo | ${clube.nome} (${clube.cidade}/${clube.estado})`}
+  description="Acervo histórico completo do Alvorada Esporte Clube: caderno de súmulas (1963–2026), personagens de todas as gerações, hino oficial, causos e diretoria."
+  canonicalPath="memoria/"
+>
+  <section class="memoria-hero section--dark" data-theme="dark" aria-labelledby="memoria-page-titulo">
+    <div class="container memoria-hero__inner">
+      <a class="memoria-back" href={withBase('')}>← Voltar para a página inicial</a>
+      <span class="ata-tag">Acervo Completo · 1963–2026</span>
+      <h1 id="memoria-page-titulo" class="display-hero memoria-hero__title">
+        Memorial Grená e Branco
+      </h1>
+      <p class="memoria-hero__lead">
+        Registro completo das atas do clube, dos personagens que ergueram o {clube.estadio} e da
+        diretoria que conduz a retomada em {clube.cidade}/{clube.estado}.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--linen hino-band" aria-labelledby="hino-titulo">
+    <div class="container grid-editorial-7-5">
+      <div class="hino-box">
+        <span class="kicker">Canto e Refrão da Torcida</span>
+        <h2 id="hino-titulo" class="display-h2">A voz da arquibancada</h2>
+        <blockquote class="quote-serif hino-quote">
+          “{clube.hino.cantoTorcida}”
+        </blockquote>
+        <blockquote class="quote-serif hino-quote hino-quote--refrao">
+          “{clube.hino.refrao}”
+        </blockquote>
+      </div>
+
+      <aside class="diretoria-card" aria-labelledby="diretoria-titulo">
+        <span class="ata-tag">Gestão {diretoria.gestao}</span>
+        <h2 id="diretoria-titulo" class="display-h3 diretoria-card__title">
+          Diretoria e Articulação
+        </h2>
+        <ul class="diretoria-list" role="list">
+          {diretoria.membros.map((membro) => (
+            <li class="diretoria-list__item">
+              <div class="diretoria-list__head">
+                <strong>{membro.nome}</strong>
+                <span class="kicker">{membro.cargo}</span>
+              </div>
+              <p class="diretoria-list__nota">{membro.nota}</p>
+            </li>
+          ))}
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <LivroSumulas showAllByDefault={true} />
+
+  <div class="arch-seam section--linen" aria-hidden="true">
+    <div class="container">
+      <ArchDivider variant="light" compact={true} />
+    </div>
+  </div>
+
+  <MemorialHall expanded={true} />
+
+  <section class="section section--paper envio-acervo" aria-labelledby="envio-titulo">
+    <div class="container envio-acervo__inner">
+      <div>
+        <span class="ata-tag">Contribuição Comunitária</span>
+        <h2 id="envio-titulo" class="display-h2">Guarda fotos ou súmulas antigas?</h2>
+        <p class="envio-acervo__copy">
+          O livro encadernado de Wagner Gaioso registrou mais de 700 atletas. Se você tem fotos de
+          times, recortes de jornal ou lembranças guardadas em Perdizes, registre o envio para a
+          diretoria catalogar neste memorial.
+        </p>
+      </div>
+      <div class="envio-acervo__cta">
+        <a class="btn btn-primary" href={withBase('#participe')}>Registrar envio de acervo</a>
+        <a class="btn btn-secondary" href={withBase('')}>Voltar ao início</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .memoria-hero {
+    padding-block: clamp(2.5rem, 6vw, 4.5rem);
+    border-bottom: 1px solid var(--color-border-dark);
+  }
+
+  .memoria-hero__inner {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .memoria-back {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    width: fit-content;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-gold-soft);
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  .memoria-hero__title {
+    font-size: clamp(2.6rem, 6vw, 4.75rem);
+    color: var(--color-white);
+  }
+
+  .memoria-hero__lead {
+    color: rgba(246, 243, 236, 0.88);
+    font-size: clamp(1rem, 1.3vw, 1.15rem);
+  }
+
+  .hino-box {
+    display: grid;
+    gap: 1.25rem;
+    align-content: start;
+  }
+
+  .hino-quote {
+    padding-left: 1.25rem;
+    border-left: 2px solid var(--color-grena);
+    color: var(--color-ink);
+  }
+
+  .hino-quote--refrao {
+    border-left-color: var(--color-gold);
+  }
+
+  .diretoria-card {
+    background: var(--color-paper);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: clamp(1.25rem, 3vw, 1.85rem);
+    display: grid;
+    gap: 1rem;
+    align-content: start;
+  }
+
+  .diretoria-card__title {
+    color: var(--color-grena);
+  }
+
+  .diretoria-list {
+    display: grid;
+    gap: 0.9rem;
+  }
+
+  .diretoria-list__item {
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--color-border);
+    display: grid;
+    gap: 0.3rem;
+  }
+
+  .diretoria-list__head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5rem;
+  }
+
+  .diretoria-list__nota {
+    font-size: var(--text-sm);
+    color: var(--color-ink-muted);
+  }
+
+  .arch-seam {
+    padding-block: 0.75rem;
+  }
+
+  .envio-acervo__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem 2.5rem;
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-linen);
+  }
+
+  .envio-acervo__copy {
+    margin-top: 0.75rem;
+    color: var(--color-ink-muted);
+  }
+
+  .envio-acervo__cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+</style>

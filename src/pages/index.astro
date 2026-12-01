@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroAlvorada from '../components/HeroAlvorada.astro';
+import FaixaEstrelas from '../components/FaixaEstrelas.astro';
+import RetomadaSection from '../components/RetomadaSection.astro';
+import LivroSumulas from '../components/LivroSumulas.astro';
+import MemorialHall from '../components/MemorialHall.astro';
+import PodcastArchive from '../components/PodcastArchive.astro';
+import ParticipeSection from '../components/ParticipeSection.astro';
+import ArchDivider from '../components/ArchDivider.astro';
+---
+
+<BaseLayout
+  title="Alvorada Esporte Clube | Perdizes/MG — Sete Estrelas e Retomada"
+  description="Grená e branco desde os anos 60. Heptacampeão da Copa Regional Tubal Vilela, memorial vivo de Perdizes/MG e retomada invicta em 2025–2026 com base inédita."
+  canonicalPath=""
+>
+  <HeroAlvorada />
+  <FaixaEstrelas />
+
+  <div class="arch-seam section--paper" aria-hidden="true">
+    <div class="container">
+      <ArchDivider variant="light" compact={true} />
+    </div>
+  </div>
+
+  <RetomadaSection />
+
+  <div class="arch-seam section--paper" aria-hidden="true">
+    <div class="container">
+      <ArchDivider variant="light" />
+    </div>
+  </div>
+
+  <LivroSumulas showAllByDefault={false} />
+  <MemorialHall expanded={false} />
+
+  <div class="arch-seam section--dark" data-theme="dark" aria-hidden="true">
+    <div class="container">
+      <ArchDivider variant="dark" compact={true} />
+    </div>
+  </div>
+
+  <PodcastArchive />
+  <ParticipeSection />
+</BaseLayout>
+
+<style>
+  .arch-seam {
+    padding-block: 0.75rem;
+  }
+</style>

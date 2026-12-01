@@ -1,0 +1,81 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ArchDivider from '../components/ArchDivider.astro';
+import { withBase } from '../utils/url';
+---
+
+<BaseLayout
+  title="Página não encontrada | Alvorada Esporte Clube"
+  description="Súmula não localizada no acervo do Alvorada Esporte Clube (Perdizes/MG)."
+  canonicalPath="404.html"
+  noindex={true}
+>
+  <section class="section section--paper not-found" aria-labelledby="nf-titulo">
+    <div class="container">
+      <article class="nf-sheet">
+        <div class="nf-sheet__head">
+          <span class="ata-tag">ATA #404 · FORA DE SÚMULA</span>
+          <span class="kicker">Perdizes · MG</span>
+        </div>
+
+        <h1 id="nf-titulo" class="display-hero nf-sheet__title">
+          Súmula não encontrada
+        </h1>
+
+        <p class="nf-sheet__copy">
+          O endereço que você procurou não consta nos cadernos do Alvorada Esporte Clube ou mudou de
+          lugar. Volte para a página principal ou abra o memorial completo.
+        </p>
+
+        <ArchDivider variant="light" compact={true} />
+
+        <div class="nf-sheet__actions">
+          <a class="btn btn-primary" href={withBase('')}>Voltar para o início</a>
+          <a class="btn btn-secondary" href={withBase('memoria/')}>Abrir Memorial Completo</a>
+        </div>
+      </article>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    min-height: 60dvh;
+    display: grid;
+    align-items: center;
+  }
+
+  .nf-sheet {
+    max-width: 44rem;
+    margin-inline: auto;
+    padding: clamp(1.5rem, 4vw, 3rem);
+    background: var(--color-linen);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .nf-sheet__head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .nf-sheet__title {
+    font-size: clamp(2.5rem, 6vw, 4.25rem);
+    color: var(--color-grena);
+  }
+
+  .nf-sheet__copy {
+    color: var(--color-ink);
+  }
+
+  .nf-sheet__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+</style>
