@@ -1,0 +1,20 @@
+{
+  "titulo": "PodCast Alvorada Esporte Clube — Perdizes/MG",
+  "youtubeId": "8ZZ_FB0OPzE",
+  "url": "https://www.youtube.com/watch?v=8ZZ_FB0OPzE",
+  "canal": "Canal STV",
+  "dataPublicacao": "2026-07-16",
+  "duracaoTotal": "3h33",
+  "fomento": "Lei Federal Aldir Blanc",
+  "capitulos": [
+    { "titulo": "Origens nos anos 60 e a chegada de Wagner Gaioso", "tempo": "16:53", "segundos": 1013 },
+    { "titulo": "O escudo inspirado no Palácio da Alvorada em Brasília", "tempo": "17:52", "segundos": 1072 },
+    { "titulo": "O Tricampeonato do Tubal Vilela nos anos 70", "tempo": "28:22", "segundos": 1702 },
+    { "titulo": "A famosa escalação do 'Zoológico' no rádio de Araxá", "tempo": "49:52", "segundos": 2992 },
+    { "titulo": "O clássico hino: Grená e branco, sinal de guerra", "tempo": "1:27:47", "segundos": 5267 },
+    { "titulo": "Final histórica de 2001 vs Pedrinópolis (3x0)", "tempo": "2:33:42", "segundos": 9222 },
+    { "titulo": "Bicampeonato de 2002 em Nova Ponte (5x1)", "tempo": "2:43:14", "segundos": 9794 },
+    { "titulo": "O último gol do Tubal Vilela e o Hepta de 2006", "tempo": "3:03:43", "segundos": 11023 },
+    { "titulo": "A Retomada 2025/2026, Base Inédita e Novos Projetos", "tempo": "3:07:45", "segundos": 11265 }
+  ]
+}

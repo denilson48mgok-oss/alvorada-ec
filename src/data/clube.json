@@ -1,0 +1,29 @@
+{
+  "nome": "Alvorada Esporte Clube",
+  "sigla": "AEC",
+  "cidade": "Perdizes",
+  "estado": "MG",
+  "cnpj": "07.136.133/0001-39",
+  "enderecoSede": "R. Antônio Simões Borges, 153 — Perdizes/MG — CEP 38170-000",
+  "estadio": "Estádio Municipal Jaime Afonso dos Reis",
+  "cores": ["Grená", "Branco"],
+  "estrelas": 7,
+  "lema": "Grená e branco, sinal de guerra — é o Alvorada que estremece a terra.",
+  "presidenteAtual": "Samir",
+  "faixaEtariaConvenio": "9 a 59 anos",
+  "hino": {
+    "cantoTorcida": "Grená e branco, sinal de guerra, é o Alvorada que estremece a terra!",
+    "refrao": "Alvorada vamos vencer, nossa paixão nunca vai morrer, grená e branco de coração, salve Alvorada meu campeão!"
+  },
+  "mapaUrl": "https://www.google.com/maps/search/?api=1&query=R.+Ant%C3%B4nio+Sim%C3%B5es+Borges%2C+153%2C+Perdizes+-+MG%2C+38170-000",
+  "fomento": {
+    "convenioMunicipal": "Convênio com a Prefeitura Municipal de Perdizes (Plano de Trabalho AEC — 9 a 59 anos)",
+    "leiAldirBlanc": "Acervo oral e documentário viabilizados pela Lei Federal Aldir Blanc (Canal STV, jul/2026)"
+  },
+  "contatos": {
+    "whatsappNumero": "",
+    "instagramUrl": "",
+    "email": "",
+    "notaAgente": "Se vazio, manter formulário de triagem com botão 'Copiar mensagem pronta' e aviso discreto para preenchimento pela diretoria."
+  }
+}

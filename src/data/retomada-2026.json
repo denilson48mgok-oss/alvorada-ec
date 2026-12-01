@@ -1,0 +1,131 @@
+{
+  "pilares": [
+    {
+      "slug": "adulto",
+      "abaLabel": "Adulto 2026",
+      "kicker": "Futebol Amador 2026",
+      "titulo": "Invicto nos 6 primeiros amistosos",
+      "descricao": "O adulto voltou a campo em 2026 com gente da casa e não perdeu nenhum dos 6 primeiros amistosos: 5 vitórias e 1 empate contra o Pedrinópolis.",
+      "destaques": [
+        "5 vitórias e 1 empate (contra o Pedrinópolis) nos 6 primeiros amistosos",
+        "Elenco prata da casa, majoritariamente de Perdizes",
+        "Mando no Estádio Municipal Jaime Afonso dos Reis",
+        "Gestão de Samir (presidente) e Gilberto (diretor de futebol)"
+      ],
+      "metricas": [
+        { "valor": 6, "label": "amistosos invictos" },
+        { "valor": 5, "label": "vitórias" },
+        { "valor": 1, "label": "empate" }
+      ]
+    },
+    {
+      "slug": "base",
+      "abaLabel": "Base Inédita",
+      "kicker": "Categorias de Base Inéditas",
+      "titulo": "A primeira base da história do Alvorada",
+      "descricao": "A primeira categoria de base do clube foi vice-campeã invicta da Liga União, perdendo apenas nos pênaltis. Três atletas já foram encaminhados à base do Uberaba Sport Club.",
+      "destaques": [
+        "1ª categoria de base da história do clube",
+        "Vice-campeã invicta da Liga União, perdendo apenas nos pênaltis",
+        "3 atletas encaminhados à base do Uberaba Sport Club"
+      ],
+      "metricas": [
+        { "valor": 1, "sufixo": "ª", "label": "base da história do clube" },
+        { "valor": 3, "label": "atletas encaminhados ao Uberaba Sport" }
+      ]
+    },
+    {
+      "slug": "horizontes",
+      "abaLabel": "Novos Horizontes",
+      "kicker": "Novos Horizontes Multiesportivos",
+      "titulo": "Além do futebol, de 9 a 59 anos",
+      "descricao": "Em 2026 o clube anunciou a expansão para novas modalidades esportivas, sem lista fechada ainda. O convênio com a Prefeitura de Perdizes atende moradores de 9 a 59 anos.",
+      "destaques": [
+        "Expansão anunciada em 2026 para novas modalidades além do futebol",
+        "Convênio com a Prefeitura Municipal de Perdizes (Plano de Trabalho AEC)",
+        "Público de 9 a 59 anos, preferencialmente moradores de Perdizes"
+      ],
+      "metricas": [
+        { "valor": 9, "sufixo": " anos", "label": "idade mínima no convênio" },
+        { "valor": 59, "sufixo": " anos", "label": "idade máxima no convênio" }
+      ]
+    }
+  ],
+  "placarResumo": {
+    "jogos": 6,
+    "vitorias": 5,
+    "empates": 1,
+    "derrotas": 0,
+    "serie": "Amistosos Adulto 2026",
+    "adversarioDestaque": "6 primeiros amistosos invictos (5V, 1E vs Pedrinópolis)"
+  },
+  "proximoCompromisso": {
+    "status": "Aguardando tabela oficial 2026–2027",
+    "local": "Estádio Municipal Jaime Afonso dos Reis",
+    "observacao": "Treinos com elenco prata da casa e preparação para competições regionais. Moradores de 9 a 59 anos podem registrar interesse no formulário abaixo."
+  },
+  "perfisInscricao": [
+    {
+      "slug": "base-9-17",
+      "label": "Base (9 a 17 anos)",
+      "descricao": "Para meninos e meninas que querem entrar na categoria de base do Alvorada.",
+      "campoExtraLabel": "Idade do atleta",
+      "campoExtraPlaceholder": "Ex.: 12",
+      "campoExtraRequired": true
+    },
+    {
+      "slug": "adulto",
+      "label": "Equipe Adulta",
+      "descricao": "Para quem quer vestir o grená no futebol amador adulto.",
+      "campoExtraLabel": "Posição em que joga",
+      "campoExtraPlaceholder": "Ex.: zagueiro, goleiro, camisa 9",
+      "campoExtraRequired": false
+    },
+    {
+      "slug": "novas-modalidades",
+      "label": "Novas Modalidades",
+      "descricao": "Para quem quer praticar outro esporte além do futebol e dizer o que gostaria de ver no clube.",
+      "campoExtraLabel": "Modalidade de interesse",
+      "campoExtraPlaceholder": "Ex.: vôlei, futsal, atletismo",
+      "campoExtraRequired": true
+    },
+    {
+      "slug": "patrocinador",
+      "label": "Patrocinador / Comércio Local",
+      "descricao": "Para comércio e empresas de Perdizes que querem apoiar o clube.",
+      "campoExtraLabel": "Nome do comércio ou empresa",
+      "campoExtraPlaceholder": "Ex.: Loja do Fulano",
+      "campoExtraRequired": true
+    },
+    {
+      "slug": "acervo-historico",
+      "label": "Acervo Histórico (Enviar Fotos)",
+      "descricao": "Para quem guarda foto, recorte, ata ou lembrança do Alvorada e quer ajudar o memorial.",
+      "campoExtraLabel": "O que você tem guardado",
+      "campoExtraPlaceholder": "Ex.: foto do time de 1976, recorte de jornal",
+      "campoExtraRequired": true
+    }
+  ],
+  "faq": [
+    {
+      "pergunta": "Quem pode participar?",
+      "resposta": "O convênio com a Prefeitura de Perdizes atende crianças, adolescentes, jovens e adultos de 9 a 59 anos, preferencialmente moradores de Perdizes."
+    },
+    {
+      "pergunta": "Como funciona a base?",
+      "resposta": "A primeira categoria de base da história do clube foi vice-campeã invicta da Liga União em 2026. Quem tem de 9 a 17 anos escolhe o perfil 'Base' no formulário e a diretoria recebe o interesse."
+    },
+    {
+      "pergunta": "Quais novas modalidades vão existir?",
+      "resposta": "A expansão foi anunciada em 2026 e a lista ainda não está fechada. Diga no formulário que esporte você quer ver no Alvorada."
+    },
+    {
+      "pergunta": "O comércio local pode apoiar o clube?",
+      "resposta": "Pode. O estádio e a história do Alvorada foram feitos com a comunidade e o comércio de Perdizes. Escolha o perfil 'Patrocinador / Comércio Local' e envie a mensagem pronta para a diretoria."
+    },
+    {
+      "pergunta": "Tenho fotos ou atas antigas. Como envio?",
+      "resposta": "Escolha o perfil 'Acervo Histórico' e descreva o que você guarda. A diretoria combina a entrega. O livro de súmulas de Seu Wagner registrou mais de 700 atletas e o memorial quer cada rosto."
+    }
+  ]
+}

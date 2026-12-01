@@ -1,0 +1,72 @@
+{
+  "citacoes": [
+    {
+      "texto": "Grená e branco, sinal de guerra, é o Alvorada que estremece a terra!",
+      "autor": "Canto da torcida",
+      "contexto": "Verso do hino, cantado nas arquibancadas do Jaime Afonso."
+    },
+    {
+      "texto": "Alvorada vamos vencer, nossa paixão nunca vai morrer, grená e branco de coração, salve Alvorada meu campeão!",
+      "autor": "Refrão do hino",
+      "contexto": "Refrão da torcida do Alvorada."
+    }
+  ],
+  "idolos": [
+    { "nome": "Wagner Gaioso", "iniciais": "WG", "grupo": "Liderança Eterna", "papel": "Técnico, gestor, disciplinador e cronista do clube", "era": "pioneiros", "nota": "Datilografava o livro de súmulas toda segunda-feira, com mais de 700 atletas registrados. Dá nome ao Torneio Wagner Gaioso, em Perdizes.", "foto": null },
+    { "nome": "Prof. Élves", "iniciais": "PE", "grupo": "Pioneiros 1960–1980", "papel": "Capitão", "era": "pioneiros", "foto": null },
+    { "nome": "Reginaldo 'Piolho'", "iniciais": "RP", "grupo": "Pioneiros 1960–1980", "papel": "Artilheiro", "era": "pioneiros", "nota": "Artilheiro em 1989 com 13 gols, 12 de cabeça.", "foto": null },
+    { "nome": "Galo", "iniciais": "G", "grupo": "Pioneiros 1960–1980", "papel": "Atleta da geração pioneira", "era": "pioneiros", "foto": null },
+    { "nome": "Valdir", "iniciais": "V", "grupo": "Pioneiros 1960–1980", "papel": "Atleta da geração pioneira", "era": "pioneiros", "foto": null },
+    { "nome": "Bazoca", "iniciais": "B", "grupo": "Pioneiros 1960–1980", "papel": "Atleta da geração pioneira", "era": "pioneiros", "foto": null },
+    { "nome": "Zé Raimundo", "iniciais": "ZR", "grupo": "Pioneiros 1960–1980", "papel": "Atleta da geração pioneira", "era": "pioneiros", "foto": null },
+    { "nome": "Odoir", "iniciais": "O", "grupo": "Pioneiros 1960–1980", "papel": "Atleta da geração pioneira", "era": "pioneiros", "foto": null },
+    { "nome": "Toninho", "iniciais": "T", "grupo": "Pioneiros 1960–1980", "papel": "Goleiro", "era": "pioneiros", "foto": null },
+    { "nome": "Prof. Nelson", "iniciais": "PN", "grupo": "Pioneiros 1960–1980", "papel": "Pioneiro", "era": "pioneiros", "nota": "Ao lado de Seu Wagner, Seu Jaime e Ilídio na estruturação da seleção da cidade.", "foto": null },
+    { "nome": "Dona Odete", "iniciais": "DO", "grupo": "Pioneiros 1960–1980", "papel": "Torcedora símbolo", "era": "pioneiros", "nota": "Puxava a batucada da torcida.", "foto": null },
+    { "nome": "Zé Sossoia", "iniciais": "ZS", "grupo": "Pioneiros 1960–1980", "papel": "Torcedor símbolo", "era": "pioneiros", "foto": null },
+    { "nome": "João Bobo", "iniciais": "JB", "grupo": "Pioneiros 1960–1980", "papel": "Histórico massagista", "era": "pioneiros", "foto": null },
+    { "nome": "Antônio Reinaldo", "iniciais": "AR", "grupo": "Pioneiros 1960–1980", "papel": "Rádio Planalto", "era": "pioneiros", "foto": null },
+    { "nome": "Elso Duarte", "iniciais": "ED", "grupo": "Pioneiros 1960–1980", "papel": "Rádio Planalto", "era": "pioneiros", "foto": null },
+    { "nome": "Enos", "iniciais": "E", "grupo": "Era do Tetra 1980–2000s", "papel": "Capitão", "era": "tetra", "foto": null },
+    { "nome": "Clésio", "iniciais": "C", "grupo": "Era do Tetra 1980–2000s", "papel": "Diretor e presidente", "era": "tetra", "foto": null },
+    { "nome": "Sávio", "iniciais": "S", "grupo": "Era do Tetra 1980–2000s", "papel": "Atleta da era do tetra", "era": "tetra", "foto": null },
+    { "nome": "Jairinho", "iniciais": "J", "grupo": "Era do Tetra 1980–2000s", "papel": "Atleta da era do tetra", "era": "tetra", "foto": null },
+    { "nome": "Aender", "iniciais": "A", "grupo": "Era do Tetra 1980–2000s", "papel": "Artilheiro", "era": "tetra", "nota": "Artilheiro da final de 2001 contra o Floresta de Pedrinópolis.", "foto": null },
+    { "nome": "Marrom", "iniciais": "M", "grupo": "Era do Tetra 1980–2000s", "papel": "Zagueiro, ex-profissional", "era": "tetra", "foto": null },
+    { "nome": "Sinval", "iniciais": "SI", "grupo": "Era do Tetra 1980–2000s", "papel": "Atleta da era do tetra", "era": "tetra", "foto": null },
+    { "nome": "Demirzinho", "iniciais": "D", "grupo": "Era do Tetra 1980–2000s", "papel": "Atleta da era do tetra", "era": "tetra", "foto": null },
+    { "nome": "Paulinho", "iniciais": "P", "grupo": "Era do Tetra 1980–2000s", "papel": "Atleta da era do tetra", "era": "tetra", "foto": null },
+    { "nome": "Valmir", "iniciais": "VA", "grupo": "Era do Tetra 1980–2000s", "papel": "Atleta da era do tetra", "era": "tetra", "foto": null },
+    { "nome": "Dedé", "iniciais": "DE", "grupo": "Era do Tetra 1980–2000s", "papel": "Atleta da era do tetra", "era": "tetra", "foto": null },
+    { "nome": "Samir", "iniciais": "SA", "grupo": "Era do Tetra 1980–2000s", "papel": "Atleta e atual presidente", "era": "tetra", "nota": "Campeão em 2004 e 2006. Autor do último gol da história do Tubal Vilela.", "foto": null },
+    { "nome": "Geraldo 'GG'", "iniciais": "GG", "grupo": "Nova Geração 2025–2026", "papel": "Camisa 9 atual", "era": "retomada", "foto": null },
+    { "nome": "Revelações da Liga União", "iniciais": "LU", "grupo": "Nova Geração 2025–2026", "papel": "Jovens revelados na primeira base do clube", "era": "retomada", "nota": "Vice-campeã invicta da Liga União. 3 atletas foram encaminhados ao Uberaba Sport Club.", "foto": null }
+  ],
+  "causos": [
+    {
+      "id": "escalacao-zoologico",
+      "codigo": "CAUSO #1",
+      "titulo": "A Escalação do Zoológico",
+      "subtitulo": "Narrada no rádio de Araxá",
+      "resumo": "Peru, Tatu, Chita, Jacaré, Bacurau, Galo, Piolho, Galinzé e o reserva Pato: o time que o rádio de Araxá transformou em zoológico.",
+      "detalheCompleto": "A escalação foi narrada no rádio de Araxá e virou folclore em Perdizes: Peru, Tatu, Chita, Jacaré, Bacurau, Galo, Piolho, Galinzé e, no banco, o reserva Pato. Tem capítulo próprio no podcast do Canal STV, aos 49:52.",
+      "escalacao": ["Peru", "Tatu", "Chita", "Jacaré", "Bacurau", "Galo", "Piolho", "Galinzé", "Pato (reserva)"]
+    },
+    {
+      "id": "alto-falante-16h",
+      "codigo": "CAUSO #2",
+      "titulo": "Milionário & José Rico às 16h",
+      "subtitulo": "O alto-falante do Jaime Afonso chamava para o treino",
+      "resumo": "Às 16h, as músicas de Milionário & José Rico saíam do alto-falante do campo e chamavam os jogadores para o treino.",
+      "detalheCompleto": "Às 16h o alto-falante do Estádio Jaime Afonso tocava Milionário & José Rico, e era o aviso de que o treino ia começar. O gramado do estádio nasceu de mutirão: caminhões leiteiros se juntaram para plantar a grama."
+    },
+    {
+      "id": "resenha-loja-dut",
+      "codigo": "CAUSO #3",
+      "titulo": "A Resenha na Loja do Dut",
+      "subtitulo": "Toda segunda-feira, depois da ata",
+      "resumo": "A resenha de segunda-feira na Loja do Dut, depois que Seu Wagner datilografava o livro de súmulas.",
+      "detalheCompleto": "Toda segunda-feira Wagner Gaioso datilografava as atas e as súmulas no livro encadernado do clube, que chegou a registrar mais de 700 atletas. Depois vinha a resenha na Loja do Dut. A batucada era puxada por Dona Odete."
+    }
+  ]
+}

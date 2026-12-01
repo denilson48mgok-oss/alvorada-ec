@@ -1,0 +1,171 @@
+[
+  {
+    "id": "1963", "codigo": "ATA #1963", "era": "pioneiros", "eraLabel": "Pioneiros 60–70", "ano": 1963,
+    "titulo": "Chega Seu Wagner, nasce a disciplina",
+    "placar": null,
+    "resumo": "Wagner Gaioso, militar do serviço de alistamento em Perdizes, é convidado pelo prefeito para estruturar a seleção da cidade.",
+    "fichaCompleta": {
+      "local": "Perdizes/MG",
+      "contexto": "Raízes do clube nos anos 1960 (c. 1963). O clube ganha organização com a chegada de Wagner Gaioso ('Seu Wagner'), militar designado para o serviço de alistamento em Perdizes.",
+      "protagonistas": ["Wagner Gaioso", "Prof. Nelson", "Seu Jaime", "Ilídio"],
+      "textoAta": "Convidado pelo prefeito, Seu Wagner estrutura a seleção da cidade ao lado de Professor Nelson, Seu Jaime e Ilídio. Uma comitiva perdizense vai a Brasília e se inspira nas colunas do Palácio da Alvorada, de Oscar Niemeyer, para criar o escudo."
+    },
+    "foto": null
+  },
+  {
+    "id": "1974", "codigo": "ATA #1974", "era": "pioneiros", "eraLabel": "Pioneiros 60–70", "ano": 1974,
+    "titulo": "Começa o Tetra do Integração",
+    "placar": null,
+    "resumo": "Início do Torneio Integração 1974–1977: quatro títulos consecutivos.",
+    "fichaCompleta": {
+      "local": "Região de Perdizes/MG",
+      "contexto": "Torneio Integração, 1974 a 1977. O Alvorada foi tetracampeão consecutivo.",
+      "protagonistas": ["Wagner Gaioso", "Floresta de Pedrinópolis", "Nacional de Santa Juliana", "Associação de Nova Ponte"],
+      "textoAta": "Tetracampeão consecutivo do Torneio Integração diante de Floresta (Pedrinópolis), Nacional (Santa Juliana) e Associação (Nova Ponte)."
+    },
+    "foto": null
+  },
+  {
+    "id": "1976", "codigo": "ATA #1976", "era": "pioneiros", "eraLabel": "Pioneiros 60–70", "ano": 1976,
+    "titulo": "1x0 na chuva, faixas entregues em Perdizes",
+    "placar": "1x0",
+    "resumo": "O tri do Tubal Vilela (1975/76) veio fora de casa, em São Vicente/Patos, sob chuva torrencial.",
+    "fichaCompleta": {
+      "local": "São Vicente/Patos (fora de casa)",
+      "contexto": "Tricampeonato da Copa Regional Tubal Vilela. Na década de 1970 o Alvorada venceu duas finais contra Monte Alegre.",
+      "protagonistas": ["Wagner Gaioso", "Uberaba Sport"],
+      "textoAta": "Vitória por 1x0 fora de casa, sob chuva torrencial, e o tricampeonato regional. O Uberaba Sport veio a Perdizes entregar as faixas aos campeões."
+    },
+    "foto": null
+  },
+  {
+    "id": "1989", "codigo": "ATA #1989", "era": "anos-80-90", "eraLabel": "Anos 80–90", "ano": 1989,
+    "titulo": "Piolho e os 13 gols, 12 de cabeça",
+    "placar": null,
+    "resumo": "Reginaldo 'Piolho' é o artilheiro de 1989: 13 gols, 12 deles de cabeça.",
+    "fichaCompleta": {
+      "local": "Região de Perdizes/MG",
+      "contexto": "Anos 1980–1990: títulos regionais no Minas–São Paulo, na AMPLA e na Copa dos Campeões.",
+      "protagonistas": ["Reginaldo 'Piolho'"],
+      "textoAta": "Reginaldo 'Piolho' termina 1989 como artilheiro, com 13 gols, sendo 12 de cabeça."
+    },
+    "foto": null
+  },
+  {
+    "id": "1997", "codigo": "ATA #1997", "era": "anos-80-90", "eraLabel": "Anos 80–90", "ano": 1997,
+    "titulo": "Copa dos Campeões em Estrela do Sul",
+    "placar": null,
+    "resumo": "Títulos regionais em Patrocínio (Minas–São Paulo) e Estrela do Sul (Copa dos Campeões 1997).",
+    "fichaCompleta": {
+      "local": "Estrela do Sul e Patrocínio/MG",
+      "contexto": "Torneios Minas–São Paulo, AMPLA e Copa dos Campeões nos anos 1980–1990.",
+      "protagonistas": [],
+      "textoAta": "Títulos regionais em Patrocínio e em Estrela do Sul, este último na Copa dos Campeões de 1997."
+    },
+    "foto": null
+  },
+  {
+    "id": "1999", "codigo": "ATA #1999", "era": "anos-80-90", "eraLabel": "Anos 80–90", "ano": 1999,
+    "titulo": "Vice na volta do Tubal Vilela",
+    "placar": "4x1",
+    "resumo": "Na retomada do torneio, virada de 4x1 sobre a Pratense no 2º tempo e final em Uberlândia contra o Tupaciguara.",
+    "fichaCompleta": {
+      "local": "Uberlândia/MG (final)",
+      "contexto": "Retorno da Copa Tubal Vilela. O Alvorada foi vice-campeão.",
+      "protagonistas": ["Pratense", "Tupaciguara"],
+      "textoAta": "Campanha marcante, com virada de 4x1 sobre a Pratense no segundo tempo. A final foi em Uberlândia, contra o Tupaciguara, e o Alvorada ficou com o vice."
+    },
+    "foto": null
+  },
+  {
+    "id": "2001", "codigo": "ATA #2001", "era": "tetra", "eraLabel": "Era do Tetra 2001–06", "ano": 2001,
+    "titulo": "4ª estrela sobre o maior rival",
+    "placar": "0x0 · 3x0",
+    "resumo": "Campeão sobre o Floresta de Pedrinópolis: 0x0 fora e 3x0 em Perdizes, estádio lotado.",
+    "fichaCompleta": {
+      "local": "Pedrinópolis e Perdizes (Estádio Jaime Afonso lotado)",
+      "contexto": "Copa Tubal Vilela, 4º título. Final contra o maior rival regional.",
+      "protagonistas": ["Aender", "Floresta de Pedrinópolis"],
+      "textoAta": "0x0 fora e 3x0 em Perdizes, com o estádio lotado. Aender foi o artilheiro."
+    },
+    "foto": null
+  },
+  {
+    "id": "2002", "codigo": "ATA #2002", "era": "tetra", "eraLabel": "Era do Tetra 2001–06", "ano": 2002,
+    "titulo": "Bi com 5x1 em Nova Ponte",
+    "placar": "2x0 · 5x1",
+    "resumo": "Bicampeão sobre Nova Ponte: 2x0 em casa e goleada histórica de 5x1 fora.",
+    "fichaCompleta": {
+      "local": "Perdizes e Nova Ponte",
+      "contexto": "Copa Tubal Vilela, 5º título (Bi).",
+      "protagonistas": ["Elvis Braga", "Juliano", "Nova Ponte"],
+      "textoAta": "2x0 em casa e 5x1 fora. Elvis Braga marcou 3 gols e Juliano marcou 2."
+    },
+    "foto": null
+  },
+  {
+    "id": "2004", "codigo": "ATA #2004", "era": "tetra", "eraLabel": "Era do Tetra 2001–06", "ano": 2004,
+    "titulo": "Campeão fora de casa, festa de madrugada",
+    "placar": "2x2 · 2x1",
+    "resumo": "Campeão sobre o Prata: 2x2 em Perdizes e 2x1 fora, com recepção de madrugada na praça.",
+    "fichaCompleta": {
+      "local": "Perdizes e Prata",
+      "contexto": "Copa Tubal Vilela, 6º título.",
+      "protagonistas": ["Samir", "Prata"],
+      "textoAta": "2x2 em Perdizes e 2x1 fora. A recepção aos campeões foi de madrugada, na praça, em cima de uma F-4000."
+    },
+    "foto": null
+  },
+  {
+    "id": "2006", "codigo": "ATA #2006", "era": "tetra", "eraLabel": "Era do Tetra 2001–06", "ano": 2006,
+    "titulo": "O último gol do Tubal Vilela é de Samir",
+    "placar": "3x3 · 0x0",
+    "resumo": "Hepta na última edição histórica: 3x3 fora, gol de cabeça de Samir nos minutos finais, e 0x0 em Perdizes.",
+    "fichaCompleta": {
+      "local": "Abadia dos Dourados e Perdizes",
+      "contexto": "Copa Tubal Vilela, 7º título (Hepta), na última edição histórica do torneio.",
+      "protagonistas": ["Samir", "Abadia dos Dourados"],
+      "textoAta": "3x3 fora, com gol de cabeça de Samir nos minutos finais, e 0x0 em casa. Sete estrelas no peito."
+    },
+    "foto": null
+  },
+  {
+    "id": "2013", "codigo": "ATA #2013", "era": "retomada", "eraLabel": "Retomada 2025–26", "ano": 2013,
+    "titulo": "AMPLA 2013, o último título antes da pausa",
+    "placar": null,
+    "resumo": "Campeão da AMPLA em 2013, antes da pausa das atividades. Ponte para a retomada.",
+    "fichaCompleta": {
+      "local": "Região de Perdizes/MG",
+      "contexto": "Campeonato da AMPLA. Marco que fecha o ciclo anterior à pausa e antecede a reativação de 2025.",
+      "protagonistas": [],
+      "textoAta": "Título regional que manteve a hegemonia da camisa grená antes da pausa das atividades."
+    },
+    "foto": null
+  },
+  {
+    "id": "2025", "codigo": "ATA #2025", "era": "retomada", "eraLabel": "Retomada 2025–26", "ano": 2025,
+    "titulo": "O Alvorada volta, com Samir na presidência",
+    "placar": null,
+    "resumo": "Reativação oficial do clube em 2025 sob a presidência de Samir.",
+    "fichaCompleta": {
+      "local": "Perdizes/MG",
+      "contexto": "Reativação oficial em 2025. Gestão 2025–2026.",
+      "protagonistas": ["Samir", "Gilberto", "Clésio", "Rodrigo"],
+      "textoAta": "O clube é reativado oficialmente. Samir, campeão em 2004 e 2006 e autor do último gol do Tubal Vilela, assume a presidência."
+    },
+    "foto": null
+  },
+  {
+    "id": "2026", "codigo": "ATA #2026", "era": "retomada", "eraLabel": "Retomada 2025–26", "ano": 2026,
+    "titulo": "Invicto no adulto, base inédita, novos esportes",
+    "placar": "5V · 1E",
+    "resumo": "6 primeiros amistosos invictos (5V, 1E vs Pedrinópolis), 1ª base da história vice invicta da Liga União e 3 atletas ao Uberaba Sport.",
+    "fichaCompleta": {
+      "local": "Estádio Municipal Jaime Afonso dos Reis, Perdizes/MG",
+      "contexto": "Retomada 2026: elenco adulto prata da casa, primeira categoria de base do clube e expansão anunciada para novas modalidades.",
+      "protagonistas": ["Samir", "Gilberto", "Geraldo 'GG'"],
+      "textoAta": "Nos 6 primeiros amistosos do adulto: 5 vitórias e 1 empate contra Pedrinópolis. A primeira categoria de base da história do clube foi vice-campeã invicta da Liga União, perdendo nos pênaltis, e 3 atletas foram encaminhados à base do Uberaba Sport Club. Novas modalidades esportivas foram anunciadas."
+    },
+    "foto": null
+  }
+]

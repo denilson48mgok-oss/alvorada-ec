@@ -1,0 +1,81 @@
+---
+// Divisória-assinatura: laje reta + colunas do Palácio da Alvorada (Niemeyer).
+interface Props {
+  variant?: 'light' | 'dark' | 'grena';
+  compact?: boolean;
+}
+
+const { variant = 'light', compact = false } = Astro.props;
+
+// Cinco colunas penduradas na laje, afinando até tocar o chão em um ponto.
+const w = 56;
+const columns = Array.from({ length: 5 }, (_, i) => {
+  const x = i * w;
+  return `M${x} 6 Q${x + w * 0.44} 6 ${x + w / 2} 34 Q${x + w * 0.56} 6 ${x + w} 6`;
+}).join(' ');
+---
+
+<div class:list={['arch-divider', `arch-divider--${variant}`, { 'arch-divider--compact': compact }]} aria-hidden="true">
+  <span class="arch-divider__rule"></span>
+  <svg class="arch-draw" viewBox="0 0 280 40" fill="none" focusable="false">
+    <path pathLength="1" d="M0 6 H280"></path>
+    <path pathLength="1" d={columns}></path>
+    <circle cx="140" cy="36" r="2.6"></circle>
+  </svg>
+  <span class="arch-divider__rule"></span>
+</div>
+
+<style>
+  .arch-divider {
+    --h: 40px;
+    --arch-stroke: var(--color-border);
+    --arch-dot: var(--color-grena);
+    display: flex;
+    align-items: flex-start;
+    gap: clamp(0.75rem, 2vw, 1.5rem);
+    block-size: var(--h);
+  }
+
+  .arch-divider--dark,
+  .arch-divider--grena {
+    --arch-stroke: var(--color-gold);
+    --arch-dot: var(--color-gold);
+  }
+
+  .arch-divider--compact {
+    --h: 28px;
+  }
+
+  @media (max-width: 480px) {
+    .arch-divider {
+      --h: 28px;
+    }
+  }
+
+  /* Fio alinhado à laje (y = 6 de 40 no viewBox) */
+  .arch-divider__rule {
+    flex: 1;
+    block-size: 1px;
+    margin-block-start: calc(var(--h) * 0.15);
+    background: var(--arch-stroke);
+  }
+
+  svg {
+    flex: none;
+    block-size: 100%;
+    inline-size: auto;
+    aspect-ratio: 280 / 40;
+    overflow: visible;
+  }
+
+  path {
+    stroke: var(--arch-stroke);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  circle {
+    fill: var(--arch-dot);
+  }
+</style>

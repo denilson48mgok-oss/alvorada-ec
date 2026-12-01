@@ -1,0 +1,49 @@
+/* Tokens oficiais — seção 5 da Especificação (fonte soberana). */
+:root {
+  /* Paleta Oficial Grená, Papel de Súmula e Ouro das 7 Estrelas */
+  --color-grena: #6E1423;
+  --color-grena-deep: #2B080F;
+  --color-grena-vivid: #961C31;
+  --color-paper: #F6F3EC;
+  --color-linen: #EBE5D9;
+  --color-white: #FFFFFF;
+  --color-gold: #C89B3C;
+  --color-gold-soft: #E5C982;
+  --color-ink: #1C1517;
+  --color-ink-muted: #574B4E;
+  --color-pitch: #2E5A36;
+  --color-border: #D8CFC2;
+  --color-border-dark: rgba(246, 243, 236, 0.16);
+
+  /* Tipografia Editorial Esportiva */
+  --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --font-serif: 'Newsreader', Georgia, serif;
+  --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Escala Tipográfica Fluida */
+  --text-hero: clamp(3.1rem, 7.5vw, 6.25rem);
+  --text-h2: clamp(2rem, 4.2vw, 3.25rem);
+  --text-h3: clamp(1.35rem, 2.2vw, 1.75rem);
+  --text-quote: clamp(1.15rem, 1.8vw, 1.5rem);
+  --text-body: clamp(1rem, 1.05vw, 1.0625rem);
+  --text-sm: 0.875rem;
+  --text-xs: 0.78rem;
+
+  /* Ritmo, Container e Raios (cantos precisos) */
+  --container-max: 1240px;
+  --container-pad: clamp(1.25rem, 4vw, 3rem);
+  --space-section: clamp(4rem, 8vw, 7.5rem);
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --header-height: 76px;
+
+  /* Motion Nativo */
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 180ms;
+  --dur-med: 420ms;
+  --dur-slow: 700ms;
+
+  /* Grão de papel tátil (ruído em tinta, ~1,8% de opacidade média, sem rede externa) */
+  --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .11 0 0 0 0 .08 0 0 0 0 .09 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.035'/%3E%3C/svg%3E");
+}

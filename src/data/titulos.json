@@ -1,0 +1,103 @@
+{
+  "estrelasTubalVilela": [
+    {
+      "estrela": 1,
+      "labelCurto": "1ª ★ · Anos 70",
+      "titulo": "1ª Estrela — Década de 1970",
+      "ano": "Década de 1970",
+      "adversario": "Monte Alegre",
+      "placar": null,
+      "local": null,
+      "resumo": "A primeira conquista regional da era pioneira, sob o comando de Wagner Gaioso. Foi uma das duas finais da década vencidas diante de Monte Alegre.",
+      "destaque": "Começo do tricampeonato regional"
+    },
+    {
+      "estrela": 2,
+      "labelCurto": "2ª ★ · Anos 70",
+      "titulo": "2ª Estrela — Década de 1970",
+      "ano": "Década de 1970",
+      "adversario": "Monte Alegre",
+      "placar": null,
+      "local": null,
+      "resumo": "A segunda do tricampeonato dos anos 1970: duas finais vencidas sobre Monte Alegre na década, com atletas locais e uma seleção estruturada por Seu Wagner.",
+      "destaque": "Time da terra, montado por Seu Wagner"
+    },
+    {
+      "estrela": 3,
+      "labelCurto": "3ª ★ · 1975/76",
+      "titulo": "3ª Estrela — 1975/76",
+      "ano": "1975/76",
+      "adversario": null,
+      "placar": "1x0",
+      "local": "São Vicente/Patos, fora de casa",
+      "resumo": "O tri veio por 1x0 fora de casa, em São Vicente/Patos, sob chuva torrencial. O Uberaba Sport veio a Perdizes entregar as faixas aos campeões.",
+      "destaque": "1x0 debaixo de temporal"
+    },
+    {
+      "estrela": 4,
+      "labelCurto": "4ª ★ · 2001",
+      "titulo": "4ª Estrela — 2001",
+      "ano": "2001",
+      "adversario": "Floresta de Pedrinópolis",
+      "placar": "0x0 fora · 3x0 em Perdizes",
+      "local": "Pedrinópolis e Perdizes (Estádio Jaime Afonso lotado)",
+      "resumo": "Título sobre o maior rival regional, o Floresta de Pedrinópolis: 0x0 fora e 3x0 em Perdizes, com o Estádio Jaime Afonso lotado. Aender foi o artilheiro.",
+      "destaque": "3x0 no maior rival, casa cheia"
+    },
+    {
+      "estrela": 5,
+      "labelCurto": "5ª ★ · 2002",
+      "titulo": "5ª Estrela — 2002 (Bi)",
+      "ano": "2002",
+      "adversario": "Nova Ponte",
+      "placar": "2x0 em casa · 5x1 fora",
+      "local": "Perdizes e Nova Ponte",
+      "resumo": "Bicampeonato sobre Nova Ponte: 2x0 em casa e a goleada histórica de 5x1 fora. Elvis Braga marcou 3 e Juliano marcou 2.",
+      "destaque": "5x1 em Nova Ponte"
+    },
+    {
+      "estrela": 6,
+      "labelCurto": "6ª ★ · 2004",
+      "titulo": "6ª Estrela — 2004",
+      "ano": "2004",
+      "adversario": "Prata",
+      "placar": "2x2 em Perdizes · 2x1 fora",
+      "local": "Perdizes e Prata",
+      "resumo": "Campeão fora de casa sobre o Prata: 2x2 em Perdizes e 2x1 lá. A volta teve recepção de madrugada na praça, em cima de uma F-4000.",
+      "destaque": "Festa de madrugada na praça"
+    },
+    {
+      "estrela": 7,
+      "labelCurto": "7ª ★ · 2006",
+      "titulo": "7ª Estrela — 2006 (Hepta)",
+      "ano": "2006",
+      "adversario": "Abadia dos Dourados",
+      "placar": "3x3 fora · 0x0 em Perdizes",
+      "local": "Abadia dos Dourados e Perdizes",
+      "resumo": "O Hepta veio na última edição histórica do Tubal Vilela, contra Abadia dos Dourados: 3x3 fora, com gol de cabeça de Samir nos minutos finais, e 0x0 em Perdizes.",
+      "destaque": "O último gol do Tubal Vilela foi de Samir"
+    }
+  ],
+  "outrosTitulos": [
+    {
+      "periodo": "1974–1977",
+      "competicao": "Torneio Integração (4x)",
+      "resumo": "Tetracampeão consecutivo diante de Floresta de Pedrinópolis, Nacional de Santa Juliana e Associação de Nova Ponte."
+    },
+    {
+      "periodo": "Anos 1980–1990",
+      "competicao": "Minas–São Paulo, AMPLA e Copa dos Campeões",
+      "resumo": "Títulos regionais em Patrocínio e Estrela do Sul (Copa dos Campeões 1997). Reginaldo 'Piolho' foi artilheiro em 1989 com 13 gols, 12 de cabeça."
+    },
+    {
+      "periodo": "1999",
+      "competicao": "Retorno da Copa Tubal Vilela",
+      "resumo": "Vice-campeão na retomada do torneio. Teve virada de 4x1 sobre a Pratense no 2º tempo e final em Uberlândia contra o Tupaciguara."
+    },
+    {
+      "periodo": "2013",
+      "competicao": "Campeonato da AMPLA",
+      "resumo": "Título regional que manteve a hegemonia da camisa grená antes da pausa das atividades."
+    }
+  ]
+}
