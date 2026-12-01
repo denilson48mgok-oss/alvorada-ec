@@ -44,7 +44,7 @@ const schemaOrg = {
   name: clube.nome,
   alternateName: `${clube.sigla} Perdizes`,
   url: absolute(''),
-  logo: absolute('favicon.svg'),
+  logo: absolute('media/escudo-alvorada.png'),
   sport: 'Futebol e Esportes Comunitários',
   address: {
     '@type': 'PostalAddress',
@@ -72,7 +72,9 @@ const schemaOrg = {
     <meta name="description" content={description} />
     <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow'} />
     <link rel="canonical" href={canonical} />
-    <link rel="icon" type="image/svg+xml" href={withBase('favicon.svg')} />
+    <link rel="icon" type="image/png" sizes="32x32" href={withBase('favicon-32x32.png')} />
+    <link rel="icon" type="image/png" sizes="48x48" href={withBase('favicon-48x48.png')} />
+    <link rel="apple-touch-icon" sizes="180x180" href={withBase('apple-touch-icon.png')} />
 
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
