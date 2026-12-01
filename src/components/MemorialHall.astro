@@ -104,56 +104,58 @@ const archMotif =
                 Abrir Causo
               </button>
             </div>
-
-            <div id={`causo-popover-${causo.id}`} popover class="causo-popover">
-              <header class="causo-popover__head">
-                <span class="ata-tag">{causo.codigo}</span>
-                <button
-                  type="button"
-                  class="causo-popover__close-icon"
-                  popovertarget={`causo-popover-${causo.id}`}
-                  popovertargetaction="hide"
-                  aria-label={`Fechar ${causo.titulo}`}
-                >
-                  ×
-                </button>
-              </header>
-
-              <h4 class="display-h3 causo-popover__title">{causo.titulo}</h4>
-              <p class="causo-popover__sub">{causo.subtitulo}</p>
-              <hr class="hairline" />
-              <p class="causo-popover__texto">{causo.detalheCompleto}</p>
-
-              {causo.escalacao && causo.escalacao.length > 0 && (
-                <div class="causo-escalacao">
-                  <p class="kicker">Escalação narrada no rádio de Araxá</p>
-                  <ol class="causo-escalacao__grid" role="list">
-                    {causo.escalacao.map((apelido, idx) => (
-                      <li class="causo-escalacao__item">
-                        <span class="causo-escalacao__num tabular-nums">
-                          {String(idx + 1).padStart(2, '0')}
-                        </span>
-                        <span>{apelido}</span>
-                      </li>
-                    ))}
-                  </ol>
-                </div>
-              )}
-
-              <footer class="causo-popover__foot">
-                <button
-                  type="button"
-                  class="btn btn-secondary"
-                  popovertarget={`causo-popover-${causo.id}`}
-                  popovertargetaction="hide"
-                >
-                  Fechar
-                </button>
-              </footer>
-            </div>
           </li>
         ))}
       </ol>
+
+      {memoria.causos.map((causo) => (
+        <div id={`causo-popover-${causo.id}`} popover class="causo-popover">
+          <header class="causo-popover__head">
+            <span class="ata-tag">{causo.codigo}</span>
+            <button
+              type="button"
+              class="causo-popover__close-icon"
+              popovertarget={`causo-popover-${causo.id}`}
+              popovertargetaction="hide"
+              aria-label={`Fechar ${causo.titulo}`}
+            >
+              ×
+            </button>
+          </header>
+
+          <h4 class="display-h3 causo-popover__title">{causo.titulo}</h4>
+          <p class="causo-popover__sub">{causo.subtitulo}</p>
+          <hr class="hairline" />
+          <p class="causo-popover__texto">{causo.detalheCompleto}</p>
+
+          {causo.escalacao && causo.escalacao.length > 0 && (
+            <div class="causo-escalacao">
+              <p class="kicker">Escalação narrada no rádio de Araxá</p>
+              <ol class="causo-escalacao__grid" role="list">
+                {causo.escalacao.map((apelido, idx) => (
+                  <li class="causo-escalacao__item">
+                    <span class="causo-escalacao__num tabular-nums">
+                      {String(idx + 1).padStart(2, '0')}
+                    </span>
+                    <span>{apelido}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          )}
+
+          <footer class="causo-popover__foot">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              popovertarget={`causo-popover-${causo.id}`}
+              popovertargetaction="hide"
+            >
+              Fechar
+            </button>
+          </footer>
+        </div>
+      ))}
     </div>
 
     <ArchDivider compact />

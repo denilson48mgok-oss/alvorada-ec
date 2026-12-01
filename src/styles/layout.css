@@ -127,6 +127,8 @@
     display: inline-flex;
     align-items: center;
     gap: 0.4em;
+    width: fit-content;
+    justify-self: start;
     padding: 0.28rem 0.55rem;
     border: 1px solid currentColor;
     border-radius: var(--radius-sm);
@@ -282,6 +284,7 @@
 
   /* Dialog: ata sobre a mesa */
   dialog {
+    margin: auto;
     width: min(40rem, 100% - 2 * var(--container-pad));
     max-height: min(85dvh, 100% - 2rem);
     padding: clamp(1.25rem, 3vw, 2rem);
@@ -299,6 +302,7 @@
 
   /* Popover: ficha de causo */
   [popover] {
+    margin: auto;
     width: min(28rem, 100% - 2 * var(--container-pad));
     padding: 1.25rem 1.35rem;
     border: 1px solid var(--color-border);
