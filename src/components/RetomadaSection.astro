@@ -1,0 +1,483 @@
+---
+import type { Retomada } from '../data/types';
+import retomadaData from '../data/retomada-2026.json';
+import { withBase } from '../utils/url';
+
+const retomada = retomadaData as Retomada;
+const { placarResumo, proximoCompromisso } = retomada;
+
+// 6 pontos na linha central do campo: 5 vitórias preenchidas e 1 empate vazado.
+const resultados = [
+  ...Array.from({ length: placarResumo.vitorias }, () => 'V' as const),
+  ...Array.from({ length: placarResumo.empates }, () => 'E' as const),
+  ...Array.from({ length: placarResumo.derrotas }, () => 'D' as const),
+];
+---
+
+<section id="retomada" class="section section--paper" aria-labelledby="retomada-titulo">
+  <div class="container">
+    <div class="grid-editorial-7-5 retomada-grid">
+      <div class="retomada-main reveal">
+        <header class="retomada-head">
+          <span class="ata-tag">Retomada 2025–2026</span>
+          <h2 id="retomada-titulo" class="display-h2">De volta ao campo e à cidade</h2>
+          <p class="retomada-intro">
+            Sob a presidência de Samir, autor do último gol da história do Tubal Vilela em 2006, o Alvorada voltou a campo em 2025–2026 com elenco adulto prata da casa, a primeira categoria de base de sua história e a expansão anunciada para novas modalidades em Perdizes.
+          </p>
+        </header>
+
+        <div
+          class="retomada-tabs"
+          role="tablist"
+          aria-label="Pilares da Retomada 2025–2026"
+          data-retomada-tabs
+        >
+          {retomada.pilares.map((pilar, index) => (
+            <button
+              type="button"
+              role="tab"
+              class="retomada-tab"
+              id={`retomada-tab-${pilar.slug}`}
+              aria-controls={`retomada-panel-${pilar.slug}`}
+              aria-selected={index === 0 ? 'true' : 'false'}
+              tabindex={index === 0 ? 0 : -1}
+              data-retomada-tab={pilar.slug}
+            >
+              <span class="retomada-tab__idx tabular-nums" aria-hidden="true">0{index + 1}</span>
+              <span>{pilar.abaLabel}</span>
+            </button>
+          ))}
+        </div>
+
+        <div class="retomada-panels">
+          {retomada.pilares.map((pilar, index) => (
+            <div
+              role="tabpanel"
+              class="retomada-panel"
+              id={`retomada-panel-${pilar.slug}`}
+              aria-labelledby={`retomada-tab-${pilar.slug}`}
+              data-retomada-panel={pilar.slug}
+              hidden={index !== 0}
+            >
+              <p class="kicker">{pilar.kicker}</p>
+              <h3 class="display-h3 retomada-panel__title">{pilar.titulo}</h3>
+              <p class="retomada-panel__desc">{pilar.descricao}</p>
+
+              <dl class="retomada-metricas">
+                {pilar.metricas.map((m) => (
+                  <div class="retomada-metrica">
+                    <dt class="retomada-metrica__label">{m.label}</dt>
+                    <dd class="retomada-metrica__dd">
+                      <span
+                        class="metrica-valor tabular-nums"
+                        data-counter-target={String(m.valor)}
+                        data-counter-prefix={m.prefixo ?? ''}
+                        data-counter-suffix={m.sufixo ?? ''}
+                      >{`${m.prefixo ?? ''}${m.valor}${m.sufixo ?? ''}`}</span>
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+
+              <ul class="retomada-destaques" role="list">
+                {pilar.destaques.map((destaque) => (
+                  <li class="retomada-destaques__item">{destaque}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <aside class="retomada-aside reveal" aria-label="Resumo em campo e próximo compromisso">
+        <div class="placar-caderno" data-theme="dark">
+          <div class="placar-caderno__head">
+            <span class="kicker">{placarResumo.serie}</span>
+            <span class="placar-caderno__selo">Invicto</span>
+          </div>
+
+          <dl class="placar-numeros" aria-label="Desempenho nos 6 primeiros amistosos adultos de 2026">
+            <div class="placar-numeros__col">
+              <dt>Jogos</dt>
+              <dd class="tabular-nums">{placarResumo.jogos}</dd>
+            </div>
+            <div class="placar-numeros__col placar-numeros__col--destaque">
+              <dt>Vitórias</dt>
+              <dd class="tabular-nums">{placarResumo.vitorias}</dd>
+            </div>
+            <div class="placar-numeros__col">
+              <dt>Empate</dt>
+              <dd class="tabular-nums">{placarResumo.empates}</dd>
+            </div>
+            <div class="placar-numeros__col">
+              <dt>Derrotas</dt>
+              <dd class="tabular-nums">{placarResumo.derrotas}</dd>
+            </div>
+          </dl>
+
+          <div class="placar-diagrama" aria-hidden="true">
+            <svg class="arch-draw" viewBox="0 0 360 132" fill="none" focusable="false">
+              <!-- Linhas do gramado do Jaime Afonso -->
+              <rect class="pitch-line" pathLength="1" x="12" y="10" width="336" height="112" rx="1"></rect>
+              <line class="pitch-line" pathLength="1" x1="180" y1="10" x2="180" y2="122"></line>
+              <circle class="pitch-line" pathLength="1" cx="180" cy="66" r="24"></circle>
+              <rect class="pitch-line" pathLength="1" x="12" y="34" width="44" height="64"></rect>
+              <rect class="pitch-line" pathLength="1" x="304" y="34" width="44" height="64"></rect>
+              <!-- Traço da série invicta -->
+              <line class="series-line" pathLength="1" x1="56" y1="66" x2="304" y2="66"></line>
+              {resultados.map((res, i) => {
+                const cx = 56 + i * (248 / Math.max(resultados.length - 1, 1));
+                return (
+                  <g>
+                    <circle
+                      cx={cx}
+                      cy="66"
+                      r="9.5"
+                      class={res === 'V' ? 'dot-vitoria' : 'dot-empate'}
+                    />
+                    <text
+                      x={cx}
+                      y="70"
+                      text-anchor="middle"
+                      class={res === 'V' ? 'dot-label dot-label--v' : 'dot-label dot-label--e'}
+                    >{res}</text>
+                  </g>
+                );
+              })}
+            </svg>
+          </div>
+
+          <p class="placar-caderno__nota">{placarResumo.adversarioDestaque}</p>
+        </div>
+
+        <article class="compromisso-ficha">
+          <div class="compromisso-ficha__topo">
+            <span class="kicker">Próximo compromisso</span>
+            <span class="badge-pitch">{proximoCompromisso.status}</span>
+          </div>
+          <h3 class="display-h3 compromisso-ficha__local">{proximoCompromisso.local}</h3>
+          <p class="compromisso-ficha__obs">{proximoCompromisso.observacao}</p>
+          <a class="btn btn-primary compromisso-ficha__cta" href={withBase('#participe')}>
+            Registrar interesse
+          </a>
+        </article>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<style>
+  .retomada-grid {
+    align-items: start;
+  }
+
+  .retomada-head {
+    display: grid;
+    gap: 0.9rem;
+    justify-items: start;
+  }
+
+  .retomada-intro {
+    color: var(--color-ink-muted);
+    margin-block-start: 0.15rem;
+  }
+
+  .retomada-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.5rem;
+    margin-block-start: 2rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .retomada-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 44px;
+    padding: 0.65rem 0.9rem;
+    margin-block-end: -1px;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    background: transparent;
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--color-ink-muted);
+    transition:
+      color var(--dur-fast) var(--ease-out-expo),
+      border-color var(--dur-fast) var(--ease-out-expo),
+      background-color var(--dur-fast) var(--ease-out-expo);
+
+    &:hover {
+      color: var(--color-ink);
+      background-color: rgba(110, 20, 35, 0.04);
+    }
+
+    &[aria-selected='true'] {
+      color: var(--color-grena);
+      border-bottom-color: var(--color-grena);
+    }
+  }
+
+  .retomada-tab__idx {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    color: var(--color-ink-muted);
+  }
+
+  .retomada-tab[aria-selected='true'] .retomada-tab__idx {
+    color: var(--color-grena);
+  }
+
+  .retomada-panels {
+    padding-block-start: 1.75rem;
+  }
+
+  .retomada-panel[hidden] {
+    display: none;
+  }
+
+  .retomada-panel {
+    display: grid;
+    gap: 0.85rem;
+  }
+
+  .retomada-panel__title {
+    color: var(--color-ink);
+  }
+
+  .retomada-panel__desc {
+    color: var(--color-ink-muted);
+  }
+
+  .retomada-metricas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+    gap: 1rem 1.5rem;
+    margin-block: 0.75rem 0.5rem;
+    padding-block: 1.15rem;
+    border-block: 1px solid var(--color-border);
+  }
+
+  .retomada-metrica {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 0.25rem;
+  }
+
+  .retomada-metrica__label {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--color-ink-muted);
+    line-height: 1.35;
+  }
+
+  .retomada-metrica__dd {
+    margin: 0;
+  }
+
+  .metrica-valor {
+    font-family: var(--font-display);
+    font-size: clamp(2.3rem, 4.2vw, 3.25rem);
+    font-weight: 800;
+    line-height: 0.92;
+    color: var(--color-grena);
+  }
+
+  .retomada-destaques {
+    display: grid;
+    margin-block-start: 0.35rem;
+  }
+
+  .retomada-destaques__item {
+    position: relative;
+    padding: 0.72rem 0 0.72rem 1.15rem;
+    border-bottom: 1px solid var(--color-border);
+    font-size: var(--text-sm);
+    color: var(--color-ink);
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 1.15rem;
+      width: 6px;
+      height: 6px;
+      background-color: var(--color-grena);
+    }
+  }
+
+  /* Coluna 5: Placar tipográfico + ficha de compromisso */
+  .retomada-aside {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .placar-caderno {
+    padding: clamp(1.25rem, 2.5vw, 1.75rem);
+    border: 1px solid var(--color-grena);
+    border-radius: var(--radius-md);
+    background-color: var(--color-grena-deep);
+    color: var(--color-white);
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .placar-caderno__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-block-end: 0.85rem;
+    border-bottom: 1px solid var(--color-border-dark);
+
+    & .kicker {
+      color: var(--color-gold-soft);
+    }
+  }
+
+  .placar-caderno__selo {
+    padding: 0.2rem 0.5rem;
+    border: 1px solid var(--color-gold);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-gold-soft);
+  }
+
+  .placar-numeros {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-block: 1px solid var(--color-border-dark);
+  }
+
+  .placar-numeros__col {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.9rem 0.25rem;
+    text-align: center;
+
+    & + .placar-numeros__col {
+      border-left: 1px solid var(--color-border-dark);
+    }
+
+    & dt {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: rgba(246, 243, 236, 0.76);
+    }
+
+    & dd {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 3.5vw, 2.75rem);
+      font-weight: 800;
+      line-height: 0.92;
+      color: var(--color-white);
+    }
+  }
+
+  .placar-numeros__col--destaque dd {
+    color: var(--color-gold-soft);
+  }
+
+  .placar-diagrama {
+    width: 100%;
+
+    & svg {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 360 / 132;
+    }
+  }
+
+  .pitch-line {
+    stroke: rgba(246, 243, 236, 0.28);
+    stroke-width: 1.25;
+  }
+
+  .series-line {
+    stroke: var(--color-gold);
+    stroke-width: 1.5;
+    stroke-opacity: 0.75;
+  }
+
+  .dot-vitoria {
+    fill: var(--color-gold);
+    stroke: var(--color-grena-deep);
+    stroke-width: 1.5;
+  }
+
+  .dot-empate {
+    fill: var(--color-grena-deep);
+    stroke: var(--color-gold-soft);
+    stroke-width: 1.75;
+  }
+
+  .dot-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 500;
+  }
+
+  .dot-label--v {
+    fill: var(--color-ink);
+  }
+
+  .dot-label--e {
+    fill: var(--color-gold-soft);
+  }
+
+  .placar-caderno__nota {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: 1.5;
+    color: rgba(246, 243, 236, 0.84);
+    margin: 0;
+  }
+
+  .compromisso-ficha {
+    padding: clamp(1.25rem, 2.5vw, 1.65rem);
+    border: 1px solid var(--color-border);
+    border-top: 3px solid var(--color-grena);
+    border-radius: var(--radius-md);
+    background-color: var(--color-linen);
+    display: grid;
+    gap: 0.85rem;
+    justify-items: start;
+  }
+
+  .compromisso-ficha__topo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem 0.75rem;
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .compromisso-ficha__local {
+    font-size: clamp(1.25rem, 2vw, 1.55rem);
+    color: var(--color-ink);
+  }
+
+  .compromisso-ficha__obs {
+    font-size: var(--text-sm);
+    color: var(--color-ink-muted);
+  }
+
+  .compromisso-ficha__cta {
+    margin-block-start: 0.25rem;
+  }
+</style>

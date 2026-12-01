@@ -1,0 +1,771 @@
+---
+import type { Idolo, Memoria } from '../data/types';
+import memoriaData from '../data/memoria.json';
+import { withBase } from '../utils/url';
+import ArchDivider from './ArchDivider.astro';
+
+interface Props {
+  expanded?: boolean;
+}
+
+const { expanded = false } = Astro.props;
+const memoria = memoriaData as Memoria;
+
+const GRUPOS_ORDEM: Idolo['grupo'][] = [
+  'Liderança Eterna',
+  'Pioneiros 1960–1980',
+  'Era do Tetra 1980–2000s',
+  'Nova Geração 2025–2026',
+];
+
+const DESTAQUES_HOME = new Set([
+  'Prof. Élves',
+  "Reginaldo 'Piolho'",
+  'Dona Odete',
+  'Samir',
+  'Aender',
+  'Clésio',
+  'Enos',
+  "Geraldo 'GG'",
+  'Revelações da Liga União',
+]);
+
+const lideranca = memoria.idolos.find((i) => i.grupo === 'Liderança Eterna');
+const curadosHome = memoria.idolos.filter(
+  (i) => i.grupo !== 'Liderança Eterna' && DESTAQUES_HOME.has(i.nome),
+);
+
+const gruposExpandidos = GRUPOS_ORDEM.map((grupo) => ({
+  grupo,
+  membros: memoria.idolos.filter((i) => i.grupo === grupo),
+})).filter((g) => g.membros.length > 0);
+
+// Colunas estilizadas do Palácio da Alvorada para a moldura tipográfica 4:3.
+const archMotif =
+  'M0 8 Q26 8 30 34 Q34 8 60 8 M60 8 Q86 8 90 34 Q94 8 120 8 M120 8 Q146 8 150 34 Q154 8 180 8';
+---
+
+<section id="memoria" class="section section--linen" aria-labelledby="memoria-titulo">
+  <div class="container">
+    <header class="memoria-head reveal">
+      <span class="ata-tag">Memória Viva</span>
+      <h2 id="memoria-titulo" class="display-h2">
+        {expanded ? 'Memorial do Alvorada' : 'Gente que fez o grená'}
+      </h2>
+      <p class="memoria-intro">
+        Do livro de súmulas datilografado toda segunda-feira por Wagner Gaioso às vozes que empurram o time no Estádio Jaime Afonso.
+      </p>
+    </header>
+
+    <!-- Hino e citações da torcida -->
+    <div class="memoria-hino reveal" aria-label="Hino e canto da torcida">
+      {memoria.citacoes.map((citacao, index) => (
+        <figure class="hino-bloco">
+          <span class="kicker">{index === 0 ? 'Canto de guerra' : 'Refrão de arquibancada'}</span>
+          <blockquote class="hino-bloco__quote">
+            <p class="quote-serif">“{citacao.texto}”</p>
+          </blockquote>
+          <figcaption class="hino-bloco__meta">
+            <strong>{citacao.autor}</strong>
+            <span>{citacao.contexto}</span>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+
+    <ArchDivider compact />
+
+    <!-- Os 3 Causos de Perdizes (Popover API nativa) -->
+    <div class="memoria-bloco reveal">
+      <div class="memoria-bloco__head">
+        <p class="kicker">História oral · Perdizes/MG</p>
+        <h3 class="display-h3">Causos de Perdizes</h3>
+      </div>
+
+      <ol class="causos-ledger" role="list">
+        {memoria.causos.map((causo) => (
+          <li class="causo-row">
+            <div class="causo-row__tag">
+              <span class="ata-tag">{causo.codigo}</span>
+            </div>
+
+            <div class="causo-row__body">
+              <h4 class="display-h3 causo-row__title">{causo.titulo}</h4>
+              <p class="causo-row__sub">{causo.subtitulo}</p>
+              <p class="causo-row__resumo">{causo.resumo}</p>
+            </div>
+
+            <div class="causo-row__action">
+              <button
+                type="button"
+                class="btn btn-secondary"
+                popovertarget={`causo-popover-${causo.id}`}
+              >
+                Abrir Causo
+              </button>
+            </div>
+
+            <div id={`causo-popover-${causo.id}`} popover class="causo-popover">
+              <header class="causo-popover__head">
+                <span class="ata-tag">{causo.codigo}</span>
+                <button
+                  type="button"
+                  class="causo-popover__close-icon"
+                  popovertarget={`causo-popover-${causo.id}`}
+                  popovertargetaction="hide"
+                  aria-label={`Fechar ${causo.titulo}`}
+                >
+                  ×
+                </button>
+              </header>
+
+              <h4 class="display-h3 causo-popover__title">{causo.titulo}</h4>
+              <p class="causo-popover__sub">{causo.subtitulo}</p>
+              <hr class="hairline" />
+              <p class="causo-popover__texto">{causo.detalheCompleto}</p>
+
+              {causo.escalacao && causo.escalacao.length > 0 && (
+                <div class="causo-escalacao">
+                  <p class="kicker">Escalação narrada no rádio de Araxá</p>
+                  <ol class="causo-escalacao__grid" role="list">
+                    {causo.escalacao.map((apelido, idx) => (
+                      <li class="causo-escalacao__item">
+                        <span class="causo-escalacao__num tabular-nums">
+                          {String(idx + 1).padStart(2, '0')}
+                        </span>
+                        <span>{apelido}</span>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              )}
+
+              <footer class="causo-popover__foot">
+                <button
+                  type="button"
+                  class="btn btn-secondary"
+                  popovertarget={`causo-popover-${causo.id}`}
+                  popovertargetaction="hide"
+                >
+                  Fechar
+                </button>
+              </footer>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+
+    <ArchDivider compact />
+
+    <!-- Galeria de Ídolos e Pioneiros -->
+    <div class="memoria-bloco reveal">
+      <div class="memoria-bloco__head memoria-bloco__head--row">
+        <div>
+          <p class="kicker">Galeria do Almanaque</p>
+          <h3 class="display-h3">Ídolos, pioneiros e nova geração</h3>
+        </div>
+        <p class="kicker tabular-nums">{memoria.idolos.length} personagens registrados</p>
+      </div>
+
+      {!expanded ? (
+        <div class="idolos-home">
+          {lideranca && (
+            <article class="idolo-destaque">
+              <div class="idolo-frame idolo-frame--lideranca">
+                {lideranca.foto ? (
+                  <img
+                    src={withBase(lideranca.foto)}
+                    alt={lideranca.fotoAlt || lideranca.nome}
+                    loading="lazy"
+                  />
+                ) : (
+                  <div class="idolo-plate idolo-plate--dark" aria-hidden="true">
+                    <span class="idolo-plate__grupo">{lideranca.grupo}</span>
+                    <span class="idolo-plate__iniciais">{lideranca.iniciais}</span>
+                    <svg class="idolo-plate__arch" viewBox="0 0 180 40" fill="none" focusable="false">
+                      <path d="M0 8 H180" />
+                      <path d={archMotif} />
+                    </svg>
+                  </div>
+                )}
+              </div>
+
+              <div class="idolo-destaque__info">
+                <span class="ata-tag">{lideranca.grupo}</span>
+                <h4 class="display-h2 idolo-destaque__nome">{lideranca.nome}</h4>
+                <p class="idolo-destaque__papel">{lideranca.papel}</p>
+                {lideranca.nota && <p class="idolo-destaque__nota">{lideranca.nota}</p>}
+              </div>
+            </article>
+          )}
+
+          <ul class="idolos-grid" role="list">
+            {curadosHome.map((idolo) => (
+              <li class="idolo-card">
+                <div class="idolo-frame">
+                  {idolo.foto ? (
+                    <img
+                      src={withBase(idolo.foto)}
+                      alt={idolo.fotoAlt || idolo.nome}
+                      loading="lazy"
+                    />
+                  ) : (
+                    <div class="idolo-plate" aria-hidden="true">
+                      <span class="idolo-plate__grupo">{idolo.grupo}</span>
+                      <span class="idolo-plate__iniciais">{idolo.iniciais}</span>
+                      <svg class="idolo-plate__arch" viewBox="0 0 180 40" fill="none" focusable="false">
+                        <path d="M0 8 H180" />
+                        <path d={archMotif} />
+                      </svg>
+                    </div>
+                  )}
+                </div>
+                <div class="idolo-card__body">
+                  <p class="idolo-card__nome">{idolo.nome}</p>
+                  <p class="idolo-card__papel">{idolo.papel}</p>
+                  {idolo.nota && <p class="idolo-card__nota">{idolo.nota}</p>}
+                </div>
+              </li>
+            ))}
+          </ul>
+
+          <div class="memoria-cta">
+            <a class="btn btn-primary" href={withBase('memoria/')}>
+              Ver memorial completo ({memoria.idolos.length} personagens)
+            </a>
+          </div>
+        </div>
+      ) : (
+        <div class="idolos-grupos">
+          {gruposExpandidos.map(({ grupo, membros }) => (
+            <section class="idolo-grupo" aria-labelledby={`grupo-${grupo.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}>
+              <header class="idolo-grupo__head">
+                <h4
+                  id={`grupo-${grupo.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
+                  class="display-h3"
+                >
+                  {grupo}
+                </h4>
+                <span class="kicker tabular-nums">
+                  {membros.length} {membros.length === 1 ? 'registro' : 'registros'}
+                </span>
+              </header>
+
+              {grupo === 'Liderança Eterna' && membros[0] ? (
+                <article class="idolo-destaque">
+                  <div class="idolo-frame idolo-frame--lideranca">
+                    {membros[0].foto ? (
+                      <img
+                        src={withBase(membros[0].foto)}
+                        alt={membros[0].fotoAlt || membros[0].nome}
+                        loading="lazy"
+                      />
+                    ) : (
+                      <div class="idolo-plate idolo-plate--dark" aria-hidden="true">
+                        <span class="idolo-plate__grupo">{membros[0].grupo}</span>
+                        <span class="idolo-plate__iniciais">{membros[0].iniciais}</span>
+                        <svg class="idolo-plate__arch" viewBox="0 0 180 40" fill="none" focusable="false">
+                          <path d="M0 8 H180" />
+                          <path d={archMotif} />
+                        </svg>
+                      </div>
+                    )}
+                  </div>
+                  <div class="idolo-destaque__info">
+                    <span class="ata-tag">{membros[0].grupo}</span>
+                    <p class="display-h2 idolo-destaque__nome">{membros[0].nome}</p>
+                    <p class="idolo-destaque__papel">{membros[0].papel}</p>
+                    {membros[0].nota && <p class="idolo-destaque__nota">{membros[0].nota}</p>}
+                  </div>
+                </article>
+              ) : (
+                <ul class="idolos-grid" role="list">
+                  {membros.map((idolo) => (
+                    <li class="idolo-card">
+                      <div class="idolo-frame">
+                        {idolo.foto ? (
+                          <img
+                            src={withBase(idolo.foto)}
+                            alt={idolo.fotoAlt || idolo.nome}
+                            loading="lazy"
+                          />
+                        ) : (
+                          <div class="idolo-plate" aria-hidden="true">
+                            <span class="idolo-plate__grupo">{idolo.grupo}</span>
+                            <span class="idolo-plate__iniciais">{idolo.iniciais}</span>
+                            <svg class="idolo-plate__arch" viewBox="0 0 180 40" fill="none" focusable="false">
+                              <path d="M0 8 H180" />
+                              <path d={archMotif} />
+                            </svg>
+                          </div>
+                        )}
+                      </div>
+                      <div class="idolo-card__body">
+                        <p class="idolo-card__nome">{idolo.nome}</p>
+                        <p class="idolo-card__papel">{idolo.papel}</p>
+                        {idolo.nota && <p class="idolo-card__nota">{idolo.nota}</p>}
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </section>
+          ))}
+        </div>
+      )}
+    </div>
+  </div>
+</section>
+
+<style>
+  .memoria-head {
+    display: grid;
+    gap: 0.85rem;
+    justify-items: start;
+    margin-block-end: clamp(2rem, 4vw, 3rem);
+  }
+
+  .memoria-intro {
+    color: var(--color-ink-muted);
+  }
+
+  /* Bloco editorial do Hino e Citações */
+  .memoria-hino {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    background-color: var(--color-paper);
+    border: 1px solid var(--color-border);
+    border-left: 4px solid var(--color-grena);
+    border-radius: var(--radius-sm);
+    margin-block-end: clamp(2.5rem, 5vw, 3.75rem);
+  }
+
+  @media (min-width: 820px) {
+    .memoria-hino {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .hino-bloco {
+    display: grid;
+    gap: 0.85rem;
+    padding: clamp(1.35rem, 3vw, 2.25rem);
+
+    & + .hino-bloco {
+      border-top: 1px solid var(--color-border);
+    }
+  }
+
+  @media (min-width: 820px) {
+    .hino-bloco + .hino-bloco {
+      border-top: 0;
+      border-left: 1px solid var(--color-border);
+    }
+  }
+
+  .hino-bloco__quote {
+    margin: 0;
+    color: var(--color-ink);
+  }
+
+  .hino-bloco__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.75rem;
+    align-items: baseline;
+    font-size: var(--text-sm);
+    color: var(--color-ink-muted);
+
+    & strong {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--color-grena);
+    }
+  }
+
+  /* Blocos internos */
+  .memoria-bloco {
+    margin-block-start: clamp(2.25rem, 4.5vw, 3.25rem);
+  }
+
+  .memoria-bloco + :global(.arch-divider) {
+    margin-block-start: clamp(2.5rem, 5vw, 3.75rem);
+  }
+
+  .memoria-bloco__head {
+    display: grid;
+    gap: 0.35rem;
+    margin-block-end: 1.5rem;
+  }
+
+  .memoria-bloco__head--row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+  }
+
+  /* Causos: fichário horizontal com fios de 1px */
+  .causos-ledger {
+    border-top: 1px solid var(--color-border);
+    margin-block-end: clamp(2.5rem, 5vw, 3.5rem);
+  }
+
+  .causo-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem 1.75rem;
+    align-items: start;
+    padding-block: clamp(1.35rem, 2.8vw, 1.85rem);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  @media (min-width: 820px) {
+    .causo-row {
+      grid-template-columns: 8.5rem minmax(0, 1fr) auto;
+      align-items: center;
+    }
+  }
+
+  .causo-row__body {
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  .causo-row__title {
+    color: var(--color-ink);
+  }
+
+  .causo-row__sub {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.05rem;
+    color: var(--color-grena);
+  }
+
+  .causo-row__resumo {
+    font-size: var(--text-sm);
+    color: var(--color-ink-muted);
+    margin-block-start: 0.2rem;
+  }
+
+  .causo-row__action {
+    justify-self: start;
+  }
+
+  /* Popover nativo de causo */
+  .causo-popover {
+    margin: auto;
+    width: min(34rem, 100% - 2 * var(--container-pad));
+    max-height: min(85dvh, 100% - 2rem);
+    overflow-y: auto;
+    padding: clamp(1.35rem, 3vw, 2rem);
+
+    &::backdrop {
+      background: rgba(43, 8, 15, 0.56);
+    }
+  }
+
+  .causo-popover__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-block-end: 0.9rem;
+  }
+
+  .causo-popover__close-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: transparent;
+    font-size: 1.4rem;
+    line-height: 1;
+    color: var(--color-ink);
+
+    &:hover {
+      background-color: var(--color-linen);
+      border-color: var(--color-ink);
+    }
+  }
+
+  .causo-popover__title {
+    color: var(--color-ink);
+    margin-block-end: 0.25rem;
+  }
+
+  .causo-popover__sub {
+    font-family: var(--font-serif);
+    font-style: italic;
+    color: var(--color-grena);
+    margin-block-end: 1rem;
+  }
+
+  .causo-popover__texto {
+    margin-block: 1rem 1.25rem;
+    color: var(--color-ink);
+  }
+
+  .causo-escalacao {
+    padding: 1rem 1.1rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-linen);
+    margin-block-end: 1.25rem;
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .causo-escalacao__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+    gap: 0.45rem 0.9rem;
+  }
+
+  .causo-escalacao__item {
+    display: flex;
+    align-items: baseline;
+    gap: 0.45rem;
+    padding-block: 0.25rem;
+    border-bottom: 1px dashed var(--color-border);
+    font-size: var(--text-sm);
+    font-weight: 500;
+  }
+
+  .causo-escalacao__num {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--color-grena);
+  }
+
+  .causo-popover__foot {
+    display: flex;
+    justify-content: flex-end;
+    padding-block-start: 0.5rem;
+  }
+
+  /* Liderança Eterna em destaque */
+  .idolos-home,
+  .idolos-grupos {
+    display: grid;
+    gap: clamp(2rem, 4vw, 3rem);
+  }
+
+  .idolo-destaque {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(1.25rem, 3vw, 2.5rem);
+    align-items: center;
+    padding: clamp(1.25rem, 2.5vw, 1.85rem);
+    background-color: var(--color-paper);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+  }
+
+  @media (min-width: 780px) {
+    .idolo-destaque {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    }
+  }
+
+  .idolo-destaque__info {
+    display: grid;
+    gap: 0.65rem;
+    justify-items: start;
+  }
+
+  .idolo-destaque__nome {
+    color: var(--color-ink);
+  }
+
+  .idolo-destaque__papel {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.15rem;
+    color: var(--color-grena);
+  }
+
+  .idolo-destaque__nota {
+    font-size: var(--text-sm);
+    color: var(--color-ink-muted);
+  }
+
+  /* Grupos no modo /memoria/ */
+  .idolo-grupo {
+    display: grid;
+    gap: 1.35rem;
+  }
+
+  .idolo-grupo__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    padding-block-end: 0.75rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  /* Grade de retratos 4:3 */
+  .idolos-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+
+  @media (min-width: 560px) {
+    .idolos-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 960px) {
+    .idolos-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .idolo-card {
+    display: grid;
+    align-content: start;
+    background-color: var(--color-paper);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    transition: border-color var(--dur-fast) var(--ease-out-expo);
+
+    &:hover {
+      border-color: var(--color-grena);
+    }
+  }
+
+  .idolo-frame {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background-color: var(--color-paper);
+    border-bottom: 1px solid var(--color-border);
+
+    & img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform var(--dur-med) var(--ease-out-expo);
+    }
+  }
+
+  .idolo-frame--lideranca {
+    border: 1px solid var(--color-grena);
+    border-radius: var(--radius-sm);
+  }
+
+  .idolo-card:hover .idolo-frame img {
+    transform: scale(1.025);
+  }
+
+  /* Placa tipográfica autoral quando foto === null */
+  .idolo-plate {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    padding: 1rem 1.1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background-color: var(--color-paper);
+    color: var(--color-grena);
+  }
+
+  .idolo-plate--dark {
+    background-color: var(--color-grena-deep);
+    color: var(--color-paper);
+
+    & .idolo-plate__grupo {
+      color: var(--color-gold-soft);
+    }
+
+    & .idolo-plate__iniciais {
+      color: var(--color-white);
+    }
+
+    & .idolo-plate__arch path {
+      stroke: var(--color-gold);
+      stroke-opacity: 0.6;
+    }
+  }
+
+  .idolo-plate__grupo {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: var(--color-ink-muted);
+  }
+
+  .idolo-plate__iniciais {
+    font-family: var(--font-display);
+    font-size: clamp(2.75rem, 5vw, 3.6rem);
+    font-weight: 800;
+    line-height: 0.9;
+    letter-spacing: 0.03em;
+    color: var(--color-grena);
+  }
+
+  .idolo-plate__arch {
+    width: 100%;
+    height: 26px;
+
+    & path {
+      stroke: var(--color-border);
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: stroke var(--dur-fast) var(--ease-out-expo);
+    }
+  }
+
+  .idolo-card:hover .idolo-plate__arch path {
+    stroke: var(--color-grena);
+  }
+
+  .idolo-card__body {
+    padding: 1rem 1.1rem 1.15rem;
+    display: grid;
+    gap: 0.3rem;
+  }
+
+  .idolo-card__nome {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    line-height: 1.05;
+    color: var(--color-ink);
+  }
+
+  .idolo-card__papel {
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--color-grena);
+  }
+
+  .idolo-card__nota {
+    font-size: var(--text-sm);
+    color: var(--color-ink-muted);
+    margin-block-start: 0.25rem;
+  }
+
+  .memoria-cta {
+    display: flex;
+    justify-content: flex-start;
+    padding-block-start: 0.5rem;
+  }
+</style>

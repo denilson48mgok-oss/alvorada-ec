@@ -1,0 +1,304 @@
+---
+import EscudoAlvorada from './EscudoAlvorada.astro';
+import { withBase } from '../utils/url';
+import clube from '../data/clube.json';
+
+// Estrela de 5 pontas centrada em (cx, cy) para a faixa das 7 estrelas do Tubal Vilela.
+const starPoints = (cx: number, cy: number, r = 6.2, ri = 2.65) =>
+  Array.from({ length: 10 }, (_, k) => {
+    const rad = k % 2 ? ri : r;
+    const a = (Math.PI / 5) * k - Math.PI / 2;
+    return `${(cx + rad * Math.cos(a)).toFixed(2)},${(cy + rad * Math.sin(a)).toFixed(2)}`;
+  }).join(' ');
+
+const sevenStars = Array.from({ length: 7 }, (_, i) => starPoints(18 + i * 24, 14));
+
+// Colunata modernista inspirada no Palácio da Alvorada (laje + 6 colunas parabólicas).
+const colW = 140;
+const archColumns = Array.from({ length: 6 }, (_, i) => {
+  const x = i * colW;
+  return `M${x} 44 Q${x + colW * 0.43} 44 ${x + colW / 2} 372 Q${x + colW * 0.57} 44 ${x + colW} 44`;
+}).join(' ');
+
+const fichaItems = [
+  { rotulo: 'Heptacampeão Regional', valor: '7★ Copa Tubal Vilela', detalhe: 'Tri anos 70 · Tetra 2001–2006' },
+  { rotulo: 'Cadernos de Wagner Gaioso', valor: '+700 atletas nas súmulas', detalhe: 'Acervo vivo desde os anos 1960' },
+  { rotulo: 'Formação Inédita', valor: 'Base 2026 ativa (Liga União)', detalhe: 'Vice-campeã invicta · 3 atletas encaminhados ao Uberaba Sport' },
+  { rotulo: 'Casa da Camisa Grená', valor: clube.estadio, detalhe: `${clube.cidade}/${clube.estado} · Gestão ${clube.presidenteAtual}` },
+];
+---
+
+<section class="hero section--dark" data-theme="dark" aria-labelledby="hero-titulo">
+  <!-- Composição vetorial autoral das colunas do Palácio da Alvorada -->
+  <div class="hero__backdrop" aria-hidden="true">
+    <svg
+      class="hero__arches arch-draw arch-draw--load"
+      viewBox="0 0 840 420"
+      fill="none"
+      preserveAspectRatio="xMidYMid slice"
+      focusable="false"
+    >
+      <path pathLength="1" d="M0 44 H840" class="hero__arch-slab" />
+      <path pathLength="1" d={archColumns} class="hero__arch-col" />
+      <path pathLength="1" d="M0 374 H840" class="hero__arch-base" />
+    </svg>
+  </div>
+
+  <div class="container hero__grid grid-editorial-7-5">
+    <div class="hero__copy">
+      <div class="hero__stars-row enter" style="--i: 0" aria-hidden="true">
+        <svg class="hero__stars-svg" viewBox="0 0 180 28" width="180" height="28" fill="none" focusable="false">
+          {sevenStars.map((points) => <polygon points={points} fill="var(--color-gold)" />)}
+        </svg>
+        <span class="hero__stars-rule"></span>
+      </div>
+
+      <p class="kicker hero__kicker enter" style="--i: 0">
+        PERDIZES · MINAS GERAIS · DESDE OS ANOS 1960
+      </p>
+
+      <h1 id="hero-titulo" class="display-hero hero__title enter" style="--i: 1">
+        GRENÁ E BRANCO QUE ESTREMECE A TERRA
+      </h1>
+
+      <p class="hero__lead enter" style="--i: 2">
+        Heptacampeão da Copa Regional Tubal Vilela, o Alvorada volta a campo em 2025–2026 sob a
+        presidência de Samir: retomada invicta no elenco adulto e a primeira categoria de base da
+        nossa história no {clube.estadio}.
+      </p>
+
+      <div class="hero__actions enter" style="--i: 3">
+        <a class="btn btn-gold" href={withBase('#participe')}>Participar da Retomada</a>
+        <a class="btn btn-ghost-dark" href={withBase('#estrelas')}>Explorar as 7 Estrelas</a>
+      </div>
+    </div>
+
+    <aside class="hero-ficha enter" style="--i: 4" aria-label="Ficha técnica do Alvorada Esporte Clube">
+      <div class="hero-ficha__head">
+        <div>
+          <span class="ata-tag">ALMANAQUE · AEC</span>
+          <p class="hero-ficha__edition tabular-nums">REGISTRO 1963–2026</p>
+        </div>
+        <EscudoAlvorada size={44} decorative={true} className="hero-ficha__crest" />
+      </div>
+
+      <dl class="hero-ficha__list">
+        {fichaItems.map((item) => (
+          <div class="hero-ficha__row">
+            <dt class="hero-ficha__label">{item.rotulo}</dt>
+            <dd class="hero-ficha__value tabular-nums">{item.valor}</dd>
+            <dd class="hero-ficha__detail">{item.detalhe}</dd>
+          </div>
+        ))}
+      </dl>
+
+      <p class="hero-ficha__foot">
+        Convênio Municipal · Faixa etária {clube.faixaEtariaConvenio} · Pres. {clube.presidenteAtual}
+      </p>
+    </aside>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    overflow: hidden;
+    overflow-x: clip;
+    padding-block: clamp(2rem, 5vh, 3.75rem) clamp(2.5rem, 6vh, 4.25rem);
+    border-bottom: 1px solid var(--color-border-dark);
+  }
+
+  @media (min-width: 900px) {
+    .hero {
+      display: grid;
+      align-items: center;
+      min-height: min(calc(100svh - var(--header-height)), 790px);
+    }
+  }
+
+  .hero__backdrop {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .hero__arches {
+    position: absolute;
+    right: -4%;
+    bottom: 0;
+    width: min(980px, 120vw);
+    height: 100%;
+    opacity: 0.9;
+  }
+
+  .hero__arch-slab {
+    stroke: var(--color-gold);
+    stroke-width: 1.5;
+    stroke-opacity: 0.2;
+  }
+
+  .hero__arch-col {
+    stroke: var(--color-gold);
+    stroke-width: 1.5;
+    stroke-opacity: 0.17;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .hero__arch-base {
+    stroke: var(--color-gold);
+    stroke-width: 1;
+    stroke-opacity: 0.12;
+  }
+
+  .hero__grid {
+    position: relative;
+    z-index: 1;
+    align-items: center;
+  }
+
+  .hero__copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: clamp(0.95rem, 2vh, 1.35rem);
+  }
+
+  .hero__stars-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    width: min(100%, 24rem);
+  }
+
+  .hero__stars-svg {
+    flex: none;
+    width: clamp(148px, 40vw, 180px);
+    height: auto;
+  }
+
+  .hero__stars-rule {
+    flex: 1;
+    height: 1px;
+    background-color: rgba(200, 155, 60, 0.45);
+  }
+
+  .hero__kicker {
+    margin-top: -0.25rem;
+  }
+
+  .hero__title {
+    color: var(--color-white);
+    max-inline-size: 16ch;
+  }
+
+  .hero__lead {
+    color: rgba(246, 243, 236, 0.88);
+    font-size: clamp(1rem, 1.2vw, 1.125rem);
+    line-height: 1.58;
+    max-inline-size: 54ch;
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.35rem;
+    width: 100%;
+  }
+
+  @media (max-width: 479px) {
+    .hero__actions .btn {
+      width: 100%;
+    }
+  }
+
+  /* Ficha técnica de almanaque impresso */
+  .hero-ficha {
+    border: 1px solid var(--color-border-dark);
+    border-top: 2px solid var(--color-gold);
+    border-radius: var(--radius-sm);
+    background-color: rgba(246, 243, 236, 0.035);
+    padding: clamp(1.15rem, 2.5vw, 1.65rem);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .hero-ficha__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid var(--color-border-dark);
+  }
+
+  .hero-ficha__edition {
+    margin-top: 0.45rem;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.08em;
+    color: rgba(246, 243, 236, 0.72);
+  }
+
+  .hero-ficha__crest {
+    flex: none;
+  }
+
+  .hero-ficha__list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .hero-ficha__row {
+    display: grid;
+    gap: 0.15rem;
+    padding-block: 0.7rem;
+    border-bottom: 1px solid var(--color-border-dark);
+  }
+
+  .hero-ficha__row:first-child {
+    padding-top: 0;
+  }
+
+  .hero-ficha__row:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  .hero-ficha__label {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-gold-soft);
+  }
+
+  .hero-ficha__value {
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 1.9vw, 1.5rem);
+    font-weight: 700;
+    line-height: 1.08;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    color: var(--color-white);
+  }
+
+  .hero-ficha__detail {
+    font-size: var(--text-sm);
+    color: rgba(246, 243, 236, 0.76);
+    line-height: 1.4;
+  }
+
+  .hero-ficha__foot {
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--color-border-dark);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: rgba(246, 243, 236, 0.72);
+  }
+</style>
