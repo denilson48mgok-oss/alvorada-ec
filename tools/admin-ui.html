@@ -1,0 +1,2085 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Secretaria &amp; Acervo · Alvorada E.C. (/_admin)</title>
+    <style>
+      :root {
+        --grena: #6e1423;
+        --grena-deep: #2b080f;
+        --grena-vivid: #961c31;
+        --paper: #f6f3ec;
+        --linen: #ebe5d9;
+        --white: #ffffff;
+        --gold: #c89b3c;
+        --ink: #1c1517;
+        --ink-muted: #574b4e;
+        --pitch: #2e5a36;
+        --border: #d8cfc2;
+        --danger: #9e1c24;
+        --font-display: 'Barlow Condensed', 'Arial Narrow', Impact, sans-serif;
+        --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+        --font-sans: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+        --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', Consolas, monospace;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background-color: var(--paper);
+        color: var(--ink);
+        font-family: var(--font-sans);
+        font-size: 15px;
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      button,
+      input,
+      select,
+      textarea {
+        font: inherit;
+        color: inherit;
+      }
+
+      /* Barra superior fixa */
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        background-color: var(--grena-deep);
+        color: var(--white);
+        border-bottom: 2px solid var(--gold);
+      }
+
+      .topbar__inner {
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 0.75rem 1.25rem;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.85rem;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+      }
+
+      .brand__title {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: 1.35rem;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        line-height: 1;
+      }
+
+      .brand__sub {
+        display: block;
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        color: var(--gold);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        margin-top: 0.2rem;
+      }
+
+      .topbar__status {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.55rem;
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.3rem 0.65rem;
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        border-radius: 3px;
+        font-family: var(--font-mono);
+        font-size: 0.74rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        background: rgba(255, 255, 255, 0.06);
+      }
+
+      .pill--gold {
+        border-color: var(--gold);
+        color: var(--gold);
+      }
+
+      .pill--warn {
+        border-color: #e7a948;
+        background: rgba(200, 155, 60, 0.16);
+        color: #ffe3a8;
+      }
+
+      .pill--pitch {
+        border-color: #62b171;
+        color: #b7ebc0;
+      }
+
+      .topbar__actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.55rem;
+      }
+
+      /* Botões */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.45rem;
+        min-height: 40px;
+        padding: 0.5rem 0.95rem;
+        border: 1px solid var(--border);
+        border-radius: 3px;
+        background: var(--paper);
+        color: var(--ink);
+        font-weight: 700;
+        font-size: 0.875rem;
+        text-decoration: none;
+        cursor: pointer;
+        transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+      }
+
+      .btn:hover {
+        background: var(--linen);
+        border-color: var(--ink-muted);
+      }
+
+      .btn:focus-visible,
+      input:focus-visible,
+      select:focus-visible,
+      textarea:focus-visible {
+        outline: 2px solid var(--gold);
+        outline-offset: 2px;
+      }
+
+      .btn--primary {
+        background: var(--grena);
+        border-color: var(--grena);
+        color: var(--white);
+      }
+
+      .btn--primary:hover {
+        background: var(--grena-vivid);
+        border-color: var(--grena-vivid);
+      }
+
+      .btn--gold {
+        background: var(--gold);
+        border-color: var(--gold);
+        color: var(--ink);
+      }
+
+      .btn--gold:hover {
+        background: #d7aa4c;
+        border-color: #d7aa4c;
+      }
+
+      .btn--ghost-light {
+        background: transparent;
+        border-color: rgba(255, 255, 255, 0.34);
+        color: var(--white);
+      }
+
+      .btn--ghost-light:hover {
+        background: rgba(255, 255, 255, 0.12);
+        border-color: var(--white);
+      }
+
+      .btn--danger {
+        background: transparent;
+        border-color: var(--danger);
+        color: var(--danger);
+      }
+
+      .btn--danger:hover {
+        background: var(--danger);
+        color: var(--white);
+      }
+
+      .btn--sm {
+        min-height: 34px;
+        padding: 0.3rem 0.65rem;
+        font-size: 0.8rem;
+      }
+
+      /* Container e Tabs */
+      .shell {
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 1.5rem 1.25rem 3.5rem;
+      }
+
+      .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.35rem;
+        border-bottom: 1px solid var(--border);
+        margin-bottom: 1.5rem;
+      }
+
+      .tab-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        min-height: 44px;
+        padding: 0.65rem 1rem;
+        margin-bottom: -1px;
+        border: 1px solid transparent;
+        border-bottom: 3px solid transparent;
+        background: transparent;
+        color: var(--ink-muted);
+        font-weight: 700;
+        font-size: 0.92rem;
+        cursor: pointer;
+      }
+
+      .tab-btn:hover {
+        color: var(--ink);
+        background: rgba(110, 20, 35, 0.04);
+      }
+
+      .tab-btn[aria-selected='true'] {
+        color: var(--grena);
+        border-bottom-color: var(--grena);
+        background: var(--linen);
+        border-top-color: var(--border);
+        border-left-color: var(--border);
+        border-right-color: var(--border);
+      }
+
+      .tab-btn__code {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        color: var(--ink-muted);
+      }
+
+      .panel[hidden] {
+        display: none;
+      }
+
+      /* Layout editorial de fichas */
+      .section-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 1rem;
+        padding-bottom: 0.9rem;
+        margin-bottom: 1.35rem;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .kicker {
+        display: block;
+        font-family: var(--font-mono);
+        font-size: 0.74rem;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--grena);
+        margin-bottom: 0.25rem;
+      }
+
+      .h2 {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: 1.9rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.02em;
+        line-height: 1.05;
+      }
+
+      .sub {
+        margin: 0.3rem 0 0;
+        color: var(--ink-muted);
+        font-size: 0.92rem;
+      }
+
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.25rem;
+      }
+
+      .grid-split {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(320px, 1.15fr);
+        gap: 1.5rem;
+        align-items: start;
+      }
+
+      @media (max-width: 900px) {
+        .grid-2,
+        .grid-split {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .card {
+        background: var(--linen);
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        padding: 1.25rem;
+      }
+
+      .card--paper {
+        background: var(--paper);
+      }
+
+      .card--dark {
+        background: var(--grena-deep);
+        border-color: var(--grena);
+        color: var(--white);
+      }
+
+      .card__title {
+        margin: 0 0 1rem;
+        padding-bottom: 0.55rem;
+        border-bottom: 1px solid var(--border);
+        font-family: var(--font-display);
+        font-size: 1.25rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+      }
+
+      .card--dark .card__title {
+        border-bottom-color: rgba(255, 255, 255, 0.16);
+        color: var(--gold);
+      }
+
+      /* Campos de formulário */
+      .field-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.9rem;
+      }
+
+      .field-grid--4 {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      @media (max-width: 640px) {
+        .field-grid,
+        .field-grid--4 {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .field {
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+        margin-bottom: 0.9rem;
+      }
+
+      .field:last-child {
+        margin-bottom: 0;
+      }
+
+      .field--full {
+        grid-column: 1 / -1;
+      }
+
+      label {
+        font-family: var(--font-mono);
+        font-size: 0.74rem;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--ink-muted);
+      }
+
+      .card--dark label {
+        color: rgba(255, 255, 255, 0.8);
+      }
+
+      input[type='text'],
+      input[type='number'],
+      input[type='email'],
+      input[type='url'],
+      input[type='search'],
+      select,
+      textarea {
+        width: 100%;
+        min-height: 40px;
+        padding: 0.5rem 0.7rem;
+        border: 1px solid var(--border);
+        border-radius: 3px;
+        background: var(--white);
+        color: var(--ink);
+        font-size: 0.93rem;
+      }
+
+      textarea {
+        min-height: 92px;
+        resize: vertical;
+        line-height: 1.5;
+      }
+
+      .hint {
+        font-size: 0.78rem;
+        color: var(--ink-muted);
+      }
+
+      .card--dark .hint {
+        color: rgba(255, 255, 255, 0.72);
+      }
+
+      .checkbox-row {
+        display: flex;
+        align-items: center;
+        gap: 0.55rem;
+        min-height: 36px;
+        cursor: pointer;
+        font-family: var(--font-sans);
+        text-transform: none;
+        font-size: 0.9rem;
+        color: var(--ink);
+      }
+
+      .checkbox-row input[type='checkbox'] {
+        width: 18px;
+        height: 18px;
+        accent-color: var(--grena);
+      }
+
+      /* Lista de modalidades */
+      .list-stack {
+        display: grid;
+        gap: 0.55rem;
+        margin-bottom: 0.85rem;
+      }
+
+      .list-row {
+        display: flex;
+        gap: 0.5rem;
+        align-items: center;
+      }
+
+      /* Lista de atas / apoiadores */
+      .toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.65rem;
+        margin-bottom: 1rem;
+      }
+
+      .toolbar input[type='search'] {
+        flex: 1 1 200px;
+      }
+
+      .record-list {
+        display: grid;
+        gap: 0.65rem;
+        max-height: 68vh;
+        overflow-y: auto;
+        padding-right: 0.2rem;
+      }
+
+      .record-item {
+        background: var(--paper);
+        border: 1px solid var(--border);
+        border-left: 3px solid var(--grena);
+        border-radius: 3px;
+        padding: 0.8rem 0.9rem;
+        display: grid;
+        gap: 0.4rem;
+      }
+
+      .record-item.is-active {
+        border-color: var(--grena);
+        background: var(--white);
+      }
+
+      .record-item__meta {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 0.4rem;
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        color: var(--grena);
+      }
+
+      .record-item__title {
+        margin: 0;
+        font-weight: 700;
+        font-size: 0.96rem;
+      }
+
+      .record-item__sub {
+        margin: 0;
+        font-size: 0.82rem;
+        color: var(--ink-muted);
+      }
+
+      .record-item__actions {
+        display: flex;
+        gap: 0.45rem;
+        margin-top: 0.25rem;
+      }
+
+      /* Upload preview */
+      .upload-box {
+        display: grid;
+        gap: 0.55rem;
+        padding: 0.85rem;
+        border: 1px dashed var(--border);
+        border-radius: 3px;
+        background: var(--paper);
+      }
+
+      .upload-preview {
+        max-width: 180px;
+        max-height: 120px;
+        object-fit: contain;
+        border: 1px solid var(--border);
+        background: var(--white);
+        padding: 0.25rem;
+      }
+
+      /* Bloco Virada de Temporada */
+      .archive-banner {
+        margin-top: 1.5rem;
+        padding: 1.35rem;
+        border: 1px solid var(--gold);
+        border-left: 4px solid var(--gold);
+        border-radius: 4px;
+        background: var(--grena-deep);
+        color: var(--white);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+
+      .archive-banner h3 {
+        margin: 0 0 0.3rem;
+        font-family: var(--font-display);
+        font-size: 1.4rem;
+        text-transform: uppercase;
+        color: var(--gold);
+      }
+
+      .archive-banner p {
+        margin: 0;
+        max-width: 65ch;
+        font-size: 0.9rem;
+        color: rgba(255, 255, 255, 0.86);
+      }
+
+      /* Aviso amigável */
+      .notice {
+        padding: 1.15rem;
+        border: 1px solid var(--border);
+        border-left: 4px solid var(--gold);
+        background: var(--linen);
+        border-radius: 3px;
+        display: grid;
+        gap: 0.75rem;
+        justify-items: start;
+      }
+
+      .alert-danger {
+        padding: 0.85rem 1rem;
+        border: 1px solid var(--danger);
+        border-left: 4px solid var(--danger);
+        background: #fdf2f3;
+        color: #5e1118;
+        border-radius: 3px;
+        font-size: 0.88rem;
+        margin-bottom: 1rem;
+      }
+
+      /* Modais nativos */
+      dialog {
+        width: min(620px, calc(100vw - 2rem));
+        border: 1px solid var(--grena);
+        border-top: 4px solid var(--gold);
+        border-radius: 4px;
+        padding: 0;
+        background: var(--paper);
+        color: var(--ink);
+        box-shadow: 0 18px 48px rgba(28, 21, 23, 0.28);
+      }
+
+      dialog::backdrop {
+        background: rgba(43, 8, 15, 0.62);
+      }
+
+      .dlg-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 1rem 1.25rem;
+        border-bottom: 1px solid var(--border);
+        background: var(--linen);
+      }
+
+      .dlg-head h3 {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: 1.35rem;
+        text-transform: uppercase;
+      }
+
+      .dlg-body {
+        padding: 1.25rem;
+      }
+
+      .dlg-foot {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 0.65rem;
+        padding: 0.9rem 1.25rem;
+        border-top: 1px solid var(--border);
+        background: var(--linen);
+      }
+
+      pre.console {
+        margin: 0.85rem 0 0;
+        padding: 0.8rem;
+        border-radius: 3px;
+        background: var(--grena-deep);
+        color: #f6f3ec;
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        line-height: 1.45;
+        white-space: pre-wrap;
+        max-height: 200px;
+        overflow-y: auto;
+      }
+
+      /* Toast acessível */
+      .toast {
+        position: fixed;
+        right: 1.25rem;
+        bottom: 1.25rem;
+        z-index: 60;
+        max-width: min(420px, calc(100vw - 2.5rem));
+        padding: 0.85rem 1.1rem;
+        border-radius: 3px;
+        border-left: 4px solid var(--gold);
+        background: var(--grena-deep);
+        color: var(--white);
+        font-size: 0.9rem;
+        box-shadow: 0 8px 24px rgba(28, 21, 23, 0.25);
+      }
+
+      .toast[hidden] {
+        display: none;
+      }
+
+      .toast--ok {
+        border-left-color: #62b171;
+      }
+
+      .toast--err {
+        border-left-color: #e76f78;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar__inner">
+        <div class="brand">
+          <svg width="34" height="38" viewBox="0 0 34 38" fill="none" aria-hidden="true">
+            <path d="M3 4H31V21C31 29.5 17 35 17 35C17 35 3 29.5 3 21V4Z" fill="#6E1423" stroke="#C89B3C" stroke-width="1.6" />
+            <path d="M7 22C10.5 14.5 14 14.5 17 22C20 14.5 23.5 14.5 27 22" stroke="#F6F3EC" stroke-width="1.5" />
+            <text x="17" y="13.5" text-anchor="middle" fill="#C89B3C" font-family="sans-serif" font-size="7.5" font-weight="800">AEC</text>
+          </svg>
+          <div>
+            <h1 class="brand__title">Alvorada E.C. · Secretaria Local</h1>
+            <span class="brand__sub">Painel offline /_admin · zero impacto no build</span>
+          </div>
+        </div>
+
+        <div class="topbar__status">
+          <span id="git-branch-pill" class="pill pill--gold">Branch: ...</span>
+          <span id="git-status-pill" class="pill">Status: carregando</span>
+        </div>
+
+        <div class="topbar__actions">
+          <a id="btn-open-site" class="btn btn--ghost-light btn--sm" href="/" target="_blank" rel="noopener">
+            Abrir Site Local
+          </a>
+          <button id="btn-open-publish" type="button" class="btn btn--gold btn--sm">
+            Publicar no GitHub
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="shell">
+      <div class="tabs" role="tablist" aria-label="Seções do painel administrativo">
+        <button type="button" class="tab-btn" role="tab" id="tab-btn-temporada" aria-controls="panel-temporada" aria-selected="true" tabindex="0" data-tab="temporada">
+          <span class="tab-btn__code">01</span> Temporada Atual
+        </button>
+        <button type="button" class="tab-btn" role="tab" id="tab-btn-atas" aria-controls="panel-atas" aria-selected="false" tabindex="-1" data-tab="atas">
+          <span class="tab-btn__code">02</span> Livro de Súmulas &amp; Atas
+        </button>
+        <button type="button" class="tab-btn" role="tab" id="tab-btn-apoiadores" aria-controls="panel-apoiadores" aria-selected="false" tabindex="-1" data-tab="apoiadores">
+          <span class="tab-btn__code">03</span> Apoiadores Oficiais
+        </button>
+        <button type="button" class="tab-btn" role="tab" id="tab-btn-clube" aria-controls="panel-clube" aria-selected="false" tabindex="-1" data-tab="clube">
+          <span class="tab-btn__code">04</span> Clube &amp; Contatos
+        </button>
+      </div>
+
+      <!-- ABA 1: TEMPORADA ATUAL -->
+      <section id="panel-temporada" class="panel" role="tabpanel" aria-labelledby="tab-btn-temporada" data-panel="temporada">
+        <div class="section-head">
+          <div>
+            <span class="kicker">src/data/temporada-atual.json</span>
+            <h2 class="h2">Temporada Vigente na Página Inicial</h2>
+            <p class="sub">Alterações salvas aqui atualizam imediatamente a seção da Retomada/Temporada na home.</p>
+          </div>
+          <button id="btn-save-temporada" type="button" class="btn btn--primary">Salvar Temporada</button>
+        </div>
+
+        <form id="form-temporada" class="grid-2">
+          <div class="card">
+            <h3 class="card__title">Cabeçalho &amp; Campanha Adulta</h3>
+            <div class="field-grid">
+              <div class="field">
+                <label for="temp-ano">Ano vigente</label>
+                <input id="temp-ano" name="ano" type="number" min="2020" max="2100" required />
+              </div>
+              <div class="field">
+                <label for="temp-adulto-badge">Selo / Status Adulto</label>
+                <input id="temp-adulto-badge" name="adultoBadge" type="text" required />
+              </div>
+            </div>
+            <div class="field">
+              <label for="temp-kicker">Kicker da seção</label>
+              <input id="temp-kicker" name="kicker" type="text" required />
+            </div>
+            <div class="field">
+              <label for="temp-titulo">Título da seção</label>
+              <input id="temp-titulo" name="tituloSecao" type="text" required />
+            </div>
+            <div class="field">
+              <label for="temp-subtitulo">Subtítulo / Texto introdutório</label>
+              <textarea id="temp-subtitulo" name="subtitulo" required></textarea>
+            </div>
+            <div class="field-grid field-grid--4">
+              <div class="field">
+                <label for="temp-v">Vitórias</label>
+                <input id="temp-v" name="vitorias" type="number" min="0" required />
+              </div>
+              <div class="field">
+                <label for="temp-e">Empates</label>
+                <input id="temp-e" name="empates" type="number" min="0" required />
+              </div>
+              <div class="field">
+                <label for="temp-d">Derrotas</label>
+                <input id="temp-d" name="derrotas" type="number" min="0" required />
+              </div>
+              <div class="field">
+                <label for="temp-gols">Gols pró</label>
+                <input id="temp-gols" name="golsMarcados" type="number" min="0" required />
+              </div>
+            </div>
+            <div class="field">
+              <label for="temp-ultimo">Último jogo / Série</label>
+              <input id="temp-ultimo" name="ultimoJogo" type="text" required />
+            </div>
+            <div class="field">
+              <label for="temp-proximo">Próximo compromisso / Local</label>
+              <input id="temp-proximo" name="proximoCompromisso" type="text" required />
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 class="card__title">Base &amp; Modalidades</h3>
+            <div class="field">
+              <label for="temp-base-badge">Kicker / Selo da Base</label>
+              <input id="temp-base-badge" name="baseBadge" type="text" required />
+            </div>
+            <div class="field">
+              <label for="temp-base-destaque">Destaque da Base</label>
+              <textarea id="temp-base-destaque" name="baseDestaque"></textarea>
+            </div>
+            <div class="field">
+              <label for="temp-base-revelacoes">Revelações / Encaminhamentos</label>
+              <input id="temp-base-revelacoes" name="baseRevelacoes" type="text" />
+            </div>
+
+            <div class="field" style="margin-top: 1.25rem;">
+              <label>Lista de Modalidades (Aba Novos Horizontes)</label>
+              <div id="modalidades-list" class="list-stack"></div>
+              <button id="btn-add-modalidade" type="button" class="btn btn--sm">+ Adicionar Modalidade</button>
+            </div>
+          </div>
+        </form>
+
+        <div class="archive-banner">
+          <div>
+            <h3>Virada de Temporada · Fim de Ano</h3>
+            <p>
+              Encerra a temporada atual, registra automaticamente o balanço histórico no Livro de Súmulas
+              (<code>linha-do-tempo.json</code>) e prepara os contadores zerados para o próximo ano (ex.: 2027).
+            </p>
+          </div>
+          <button id="btn-open-archive" type="button" class="btn btn--gold">
+            Arquivar Temporada no Livro de Súmulas
+          </button>
+        </div>
+      </section>
+
+      <!-- ABA 2: LIVRO DE SÚMULAS & ATAS -->
+      <section id="panel-atas" class="panel" role="tabpanel" aria-labelledby="tab-btn-atas" data-panel="atas" hidden>
+        <div class="section-head">
+          <div>
+            <span class="kicker">src/data/linha-do-tempo.json</span>
+            <h2 class="h2">Livro de Súmulas &amp; Atas</h2>
+            <p class="sub">Cadastre novas atas, edite fichas completas ou envie fotos digitalizadas para <code>public/media/atas/</code>.</p>
+          </div>
+          <button id="btn-new-ata" type="button" class="btn btn--primary">+ Nova Ata</button>
+        </div>
+
+        <div class="grid-split">
+          <div class="card">
+            <div class="toolbar">
+              <input id="atas-search" type="search" placeholder="Buscar por código, título ou ano..." aria-label="Buscar atas" />
+              <select id="atas-era-filter" aria-label="Filtrar por era">
+                <option value="">Todas as eras</option>
+                <option value="pioneiros">Pioneiros 60–70</option>
+                <option value="anos-80-90">Anos 80–90</option>
+                <option value="tetra">Era do Tetra 2001–06</option>
+                <option value="retomada">Retomada 2025+</option>
+              </select>
+            </div>
+            <div id="atas-list" class="record-list"></div>
+          </div>
+
+          <form id="form-ata" class="card">
+            <h3 id="form-ata-title" class="card__title">Nova Ata</h3>
+            <div class="field-grid">
+              <div class="field">
+                <label for="ata-codigo">Código</label>
+                <input id="ata-codigo" type="text" placeholder="Ex.: ATA #2027" required />
+              </div>
+              <div class="field">
+                <label for="ata-ano">Ano</label>
+                <input id="ata-ano" type="number" min="1950" max="2100" required />
+              </div>
+            </div>
+            <div class="field-grid">
+              <div class="field">
+                <label for="ata-era">Era / Década</label>
+                <select id="ata-era" required>
+                  <option value="pioneiros">Pioneiros 60–70</option>
+                  <option value="anos-80-90">Anos 80–90</option>
+                  <option value="tetra">Era do Tetra 2001–06</option>
+                  <option value="retomada">Retomada 2025+</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="ata-placar">Placar (opcional)</label>
+                <input id="ata-placar" type="text" placeholder="Ex.: 3x0 ou 5V · 1E" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="ata-titulo">Título da Súmula</label>
+              <input id="ata-titulo" type="text" required />
+            </div>
+            <div class="field">
+              <label for="ata-resumo">Resumo curto (cartão)</label>
+              <textarea id="ata-resumo" required></textarea>
+            </div>
+            <div class="field-grid">
+              <div class="field">
+                <label for="ata-local">Local</label>
+                <input id="ata-local" type="text" placeholder="Ex.: Estádio Municipal Jaime Afonso dos Reis" />
+              </div>
+              <div class="field">
+                <label for="ata-protagonistas">Protagonistas (separados por vírgula)</label>
+                <input id="ata-protagonistas" type="text" placeholder="Ex.: Samir, Gilberto" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="ata-contexto">Contexto histórico (modal)</label>
+              <input id="ata-contexto" type="text" />
+            </div>
+            <div class="field">
+              <label for="ata-texto">Texto completo da ata</label>
+              <textarea id="ata-texto" required></textarea>
+            </div>
+            <div class="field">
+              <label for="ata-foto-file">Foto da Ata (opcional · salva em public/media/atas/)</label>
+              <div class="upload-box">
+                <input id="ata-foto-file" type="file" accept="image/png,image/jpeg,image/webp,image/avif,image/svg+xml" />
+                <input id="ata-foto" type="text" placeholder="media/atas/exemplo.webp (vazio = sem foto)" />
+                <input id="ata-foto-alt" type="text" placeholder="Descrição acessível da foto (alt)" />
+                <img id="ata-foto-preview" class="upload-preview" alt="Prévia da foto da ata" hidden />
+              </div>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 1rem;">
+              <button type="submit" class="btn btn--primary">Salvar Ata</button>
+              <button id="btn-cancel-ata" type="button" class="btn">Limpar / Nova</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- ABA 3: APOIADORES OFICIAIS -->
+      <section id="panel-apoiadores" class="panel" role="tabpanel" aria-labelledby="tab-btn-apoiadores" data-panel="apoiadores" hidden>
+        <div class="section-head">
+          <div>
+            <span class="kicker">src/data/apoiadores.json</span>
+            <h2 class="h2">Apoiadores Oficiais &amp; Comércio Local</h2>
+            <p class="sub">Gerencie patrocinadores, categorias, links e logos em <code>public/media/apoiadores/</code>.</p>
+          </div>
+          <button id="btn-new-apoiador" type="button" class="btn btn--primary">+ Novo Apoiador</button>
+        </div>
+
+        <div id="apoiadores-missing" class="notice" hidden>
+          <div>
+            <strong>Arquivo <code>src/data/apoiadores.json</code> ainda não existe nesta branch.</strong>
+            <p style="margin: 0.35rem 0 0; color: var(--ink-muted);">
+              O painel funciona normalmente sem ele. Caso queira começar a cadastrar apoiadores agora,
+              inicialize o arquivo vazio ou aguarde a criação da seção no site.
+            </p>
+          </div>
+          <button id="btn-init-apoiadores" type="button" class="btn btn--primary">Inicializar apoiadores.json</button>
+        </div>
+
+        <div id="apoiadores-workspace" class="grid-split" hidden>
+          <div class="card">
+            <div class="toolbar">
+              <input id="apoiadores-search" type="search" placeholder="Filtrar apoiador por nome ou categoria..." aria-label="Buscar apoiadores" />
+            </div>
+            <div id="apoiadores-list" class="record-list"></div>
+          </div>
+
+          <form id="form-apoiador" class="card">
+            <h3 id="form-apoiador-title" class="card__title">Novo Apoiador</h3>
+            <div class="field-grid">
+              <div class="field">
+                <label for="ap-nome">Nome do comércio / empresa</label>
+                <input id="ap-nome" type="text" required />
+              </div>
+              <div class="field">
+                <label for="ap-categoria">Categoria</label>
+                <input id="ap-categoria" type="text" placeholder="Ex.: Comércio Local, Agro, Saúde" required />
+              </div>
+            </div>
+            <div class="field-grid">
+              <div class="field">
+                <label for="ap-instagram">Instagram (URL ou @)</label>
+                <input id="ap-instagram" type="text" placeholder="https://instagram.com/..." />
+              </div>
+              <div class="field">
+                <label for="ap-whatsapp">WhatsApp (DDI+DDD+Número)</label>
+                <input id="ap-whatsapp" type="text" placeholder="5534999999999" />
+              </div>
+            </div>
+            <div class="field-grid">
+              <label class="checkbox-row">
+                <input id="ap-destaque" type="checkbox" /> Apoiador em destaque
+              </label>
+              <label class="checkbox-row">
+                <input id="ap-placeholder" type="checkbox" /> Slot provisório (placeholder)
+              </label>
+            </div>
+            <div class="field" style="margin-top: 0.85rem;">
+              <label for="ap-logo-file">Logo (public/media/apoiadores/)</label>
+              <div class="upload-box">
+                <input id="ap-logo-file" type="file" accept="image/png,image/jpeg,image/webp,image/avif,image/svg+xml" />
+                <input id="ap-logo" type="text" placeholder="media/apoiadores/logo.webp" />
+                <img id="ap-logo-preview" class="upload-preview" alt="Prévia da logo do apoiador" hidden />
+              </div>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 1rem;">
+              <button type="submit" class="btn btn--primary">Salvar Apoiador</button>
+              <button id="btn-cancel-apoiador" type="button" class="btn">Limpar / Novo</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- ABA 4: CLUBE & CONTATOS -->
+      <section id="panel-clube" class="panel" role="tabpanel" aria-labelledby="tab-btn-clube" data-panel="clube" hidden>
+        <div class="section-head">
+          <div>
+            <span class="kicker">src/data/clube.json</span>
+            <h2 class="h2">Clube &amp; Contatos Oficiais</h2>
+            <p class="sub">Atualize canais oficiais e dados institucionais exibidos no rodapé e no formulário de pré-triagem.</p>
+          </div>
+          <button id="btn-save-clube" type="button" class="btn btn--primary">Salvar Clube &amp; Contatos</button>
+        </div>
+
+        <form id="form-clube" class="grid-2">
+          <div class="card">
+            <h3 class="card__title">Canais Oficiais</h3>
+            <div class="field">
+              <label for="clube-whatsapp">WhatsApp oficial (somente dígitos com DDI 55)</label>
+              <input id="clube-whatsapp" type="text" inputmode="numeric" placeholder="Ex.: 5534999999999 (vazio = ocultar botão)" />
+              <span class="hint">Quando preenchido, ativa automaticamente os links diretos de WhatsApp no rodapé e na inscrição.</span>
+            </div>
+            <div class="field">
+              <label for="clube-instagram">Instagram oficial (URL completa)</label>
+              <input id="clube-instagram" type="url" placeholder="https://www.instagram.com/..." />
+            </div>
+            <div class="field">
+              <label for="clube-email">E-mail oficial</label>
+              <input id="clube-email" type="email" placeholder="contato@alvoradaec.com.br (vazio = ocultar)" />
+            </div>
+            <div class="field">
+              <label for="clube-mapa">Link do Google Maps da Sede</label>
+              <input id="clube-mapa" type="url" />
+            </div>
+            <div class="field">
+              <label for="clube-presidente">Presidente Atual</label>
+              <input id="clube-presidente" type="text" required />
+            </div>
+            <div class="field">
+              <label for="clube-faixa">Faixa etária do convênio</label>
+              <input id="clube-faixa" type="text" required />
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 class="card__title">Dados Institucionais &amp; Hino</h3>
+            <div class="field-grid">
+              <div class="field">
+                <label for="clube-nome">Nome do Clube</label>
+                <input id="clube-nome" type="text" required />
+              </div>
+              <div class="field">
+                <label for="clube-sigla">Sigla</label>
+                <input id="clube-sigla" type="text" required />
+              </div>
+            </div>
+            <div class="field-grid">
+              <div class="field">
+                <label for="clube-cnpj">CNPJ</label>
+                <input id="clube-cnpj" type="text" required />
+                <span class="hint">Mantenha o CNPJ oficial 07.136.133/0001-39.</span>
+              </div>
+              <div class="field">
+                <label for="clube-estadio">Estádio Mandante</label>
+                <input id="clube-estadio" type="text" required />
+              </div>
+            </div>
+            <div class="field">
+              <label for="clube-sede">Endereço da Sede</label>
+              <input id="clube-sede" type="text" required />
+            </div>
+            <div class="field">
+              <label for="clube-lema">Lema</label>
+              <input id="clube-lema" type="text" required />
+            </div>
+            <div class="field">
+              <label for="clube-hino-canto">Canto da Torcida</label>
+              <textarea id="clube-hino-canto"></textarea>
+            </div>
+            <div class="field">
+              <label for="clube-hino-refrao">Refrão do Hino</label>
+              <textarea id="clube-hino-refrao"></textarea>
+            </div>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <!-- DIALOG: ARQUIVAR TEMPORADA -->
+    <dialog id="dlg-archive" aria-labelledby="dlg-archive-title">
+      <div class="dlg-head">
+        <h3 id="dlg-archive-title">Arquivar Temporada no Livro de Súmulas</h3>
+        <button type="button" class="btn btn--sm" data-close-dlg="dlg-archive">Fechar</button>
+      </div>
+      <form id="form-archive">
+        <div class="dlg-body">
+          <p id="archive-summary" style="margin-top: 0; font-size: 0.92rem;"></p>
+          <div class="field-grid">
+            <div class="field">
+              <label for="arch-novo-ano">Novo ano vigente</label>
+              <input id="arch-novo-ano" type="number" min="2020" max="2100" required />
+            </div>
+            <div class="field">
+              <label for="arch-placar">Placar / Campanha resumida</label>
+              <input id="arch-placar" type="text" placeholder="Ex.: 5V · 1E · 0D" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="arch-titulo">Título da ata histórica</label>
+            <input id="arch-titulo" type="text" required />
+          </div>
+          <div class="field">
+            <label for="arch-local">Local principal</label>
+            <input id="arch-local" type="text" />
+          </div>
+          <div class="field">
+            <label for="arch-protagonistas">Protagonistas (separados por vírgula)</label>
+            <input id="arch-protagonistas" type="text" placeholder="Ex.: Samir, Gilberto" />
+          </div>
+          <div class="field">
+            <label for="arch-resumo">Resumo histórico (cartão na linha do tempo)</label>
+            <textarea id="arch-resumo" required></textarea>
+          </div>
+          <div class="field">
+            <label for="arch-texto">Texto completo da ata</label>
+            <textarea id="arch-texto"></textarea>
+          </div>
+        </div>
+        <div class="dlg-foot">
+          <button type="button" class="btn" data-close-dlg="dlg-archive">Cancelar</button>
+          <button type="submit" class="btn btn--primary">Confirmar e Virar Temporada</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- DIALOG: PUBLICAR NO GITHUB -->
+    <dialog id="dlg-publish" aria-labelledby="dlg-publish-title">
+      <div class="dlg-head">
+        <h3 id="dlg-publish-title">Publicar Alterações no GitHub</h3>
+        <button type="button" class="btn btn--sm" data-close-dlg="dlg-publish">Fechar</button>
+      </div>
+      <form id="form-publish">
+        <div class="dlg-body">
+          <div id="pub-main-warning" class="alert-danger" hidden>
+            <strong>Atenção: você está na branch <code>main</code>!</strong>
+            <p style="margin: 0.35rem 0 0.5rem;">
+              Recomendamos manter a <code>main</code> protegida e publicar em uma nova branch de conteúdo para revisão.
+            </p>
+            <label class="checkbox-row">
+              <input id="pub-create-branch" type="checkbox" checked />
+              <span>Criar e enviar na branch <code id="pub-suggested-branch"></code></span>
+            </label>
+          </div>
+
+          <div class="field">
+            <label>Arquivos modificados (escopo restrito a src/data e public/media)</label>
+            <pre id="pub-status-preview" class="console" style="max-height: 110px;"></pre>
+          </div>
+
+          <div class="field" style="margin-top: 0.9rem;">
+            <label for="pub-commit-msg">Mensagem do Commit</label>
+            <input id="pub-commit-msg" type="text" value="content: atualiza dados do clube via painel local" required />
+          </div>
+
+          <pre id="pub-output" class="console" hidden></pre>
+        </div>
+        <div class="dlg-foot">
+          <button type="button" class="btn" data-close-dlg="dlg-publish">Fechar</button>
+          <button id="btn-submit-publish" type="submit" class="btn btn--primary">Commit &amp; Push</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- DIALOG: CONFIRMAÇÃO GENÉRICA -->
+    <dialog id="dlg-confirm" aria-labelledby="dlg-confirm-title">
+      <div class="dlg-head">
+        <h3 id="dlg-confirm-title">Confirmar ação</h3>
+        <button type="button" class="btn btn--sm" data-close-dlg="dlg-confirm">Fechar</button>
+      </div>
+      <div class="dlg-body">
+        <p id="dlg-confirm-msg" style="margin: 0;"></p>
+      </div>
+      <div class="dlg-foot">
+        <button type="button" class="btn" data-close-dlg="dlg-confirm">Cancelar</button>
+        <button id="btn-confirm-yes" type="button" class="btn btn--danger">Confirmar</button>
+      </div>
+    </dialog>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+    <script>
+      const ERA_LABELS = {
+        pioneiros: 'Pioneiros 60–70',
+        'anos-80-90': 'Anos 80–90',
+        tetra: 'Era do Tetra 2001–06',
+        retomada: 'Retomada 2025+',
+      };
+
+      const state = {
+        siteBase: '/',
+        git: { branch: '...', status: '' },
+        apoiadoresExists: false,
+        files: {
+          'temporada-atual.json': null,
+          'linha-do-tempo.json': [],
+          'apoiadores.json': null,
+          'clube.json': null,
+        },
+        editingAtaId: null,
+        editingApoiadorIdx: null,
+        confirmCallback: null,
+      };
+
+      const $ = (sel) => document.querySelector(sel);
+
+      let toastTimer = null;
+      function showToast(msg, kind = 'ok') {
+        const el = $('#toast');
+        el.textContent = msg;
+        el.className = `toast toast--${kind}`;
+        el.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          el.hidden = true;
+        }, 4200);
+      }
+
+      async function apiFetch(url, options = {}) {
+        const res = await fetch(url, {
+          headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
+          ...options,
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          const err = new Error(data.error || `Erro HTTP ${res.status}`);
+          err.payload = data;
+          throw err;
+        }
+        return data;
+      }
+
+      function mediaSrc(relPath) {
+        if (!relPath) return '';
+        const base = state.siteBase.endsWith('/') ? state.siteBase : `${state.siteBase}/`;
+        return `${base}${String(relPath).replace(/^\/+/, '')}`;
+      }
+
+      // Conversão nativa via <canvas> para .webp em fotos JPG/PNG (mantém SVG/WebP/AVIF intactos)
+      async function prepareImagePayload(file) {
+        const isRasterToOptimize = file.type === 'image/jpeg' || file.type === 'image/png';
+        if (!isRasterToOptimize) {
+          const dataUrl = await new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = () => resolve(String(reader.result));
+            reader.onerror = () => reject(new Error('Falha ao ler arquivo.'));
+            reader.readAsDataURL(file);
+          });
+          return { nomeArquivo: file.name, base64: dataUrl };
+        }
+
+        const imgUrl = URL.createObjectURL(file);
+        try {
+          const img = await new Promise((resolve, reject) => {
+            const el = new Image();
+            el.onload = () => resolve(el);
+            el.onerror = () => reject(new Error('Imagem inválida.'));
+            el.src = imgUrl;
+          });
+
+          const maxSide = 1600;
+          const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.max(1, Math.round(img.width * scale));
+          canvas.height = Math.max(1, Math.round(img.height * scale));
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+          const webpUrl = canvas.toDataURL('image/webp', 0.85);
+          const stem = file.name.replace(/\.[^.]+$/, '');
+          return { nomeArquivo: `${stem}.webp`, base64: webpUrl };
+        } finally {
+          URL.revokeObjectURL(imgUrl);
+        }
+      }
+
+      async function uploadMedia(file, pasta) {
+        const prepared = await prepareImagePayload(file);
+        return apiFetch('/_admin/api/upload', {
+          method: 'POST',
+          body: JSON.stringify({
+            pasta,
+            nomeArquivo: prepared.nomeArquivo,
+            base64: prepared.base64,
+          }),
+        });
+      }
+
+      function renderTopbar() {
+        $('#git-branch-pill').textContent = `Branch: ${state.git.branch}`;
+        const lines = (state.git.status || '').split(/\r?\n/).filter(Boolean);
+        const statusPill = $('#git-status-pill');
+        if (lines.length === 0) {
+          statusPill.textContent = 'Working tree limpo';
+          statusPill.className = 'pill pill--pitch';
+        } else {
+          statusPill.textContent = `${lines.length} alteração(ões)`;
+          statusPill.className = 'pill pill--warn';
+        }
+        $('#btn-open-site').setAttribute('href', state.siteBase || '/');
+      }
+
+      // ---- ABA 1: TEMPORADA ----
+      function renderModalidades(list) {
+        const wrap = $('#modalidades-list');
+        wrap.innerHTML = '';
+        (list || []).forEach((item, idx) => {
+          const row = document.createElement('div');
+          row.className = 'list-row';
+
+          const input = document.createElement('input');
+          input.type = 'text';
+          input.value = item;
+          input.dataset.modalidadeIdx = String(idx);
+          input.setAttribute('aria-label', `Modalidade ${idx + 1}`);
+
+          const rm = document.createElement('button');
+          rm.type = 'button';
+          rm.className = 'btn btn--danger btn--sm';
+          rm.textContent = 'Remover';
+          rm.addEventListener('click', () => {
+            const current = collectModalidades();
+            current.splice(idx, 1);
+            renderModalidades(current);
+          });
+
+          row.append(input, rm);
+          wrap.appendChild(row);
+        });
+      }
+
+      function collectModalidades() {
+        return [...document.querySelectorAll('#modalidades-list input')]
+          .map((el) => el.value.trim())
+          .filter(Boolean);
+      }
+
+      function renderTemporada() {
+        const t = state.files['temporada-atual.json'] || {};
+        $('#temp-ano').value = t.ano ?? 2026;
+        $('#temp-kicker').value = t.kicker ?? '';
+        $('#temp-titulo').value = t.tituloSecao ?? '';
+        $('#temp-subtitulo').value = t.subtitulo ?? '';
+        $('#temp-adulto-badge').value = t.adulto?.statusBadge ?? '';
+        $('#temp-v').value = t.adulto?.vitorias ?? 0;
+        $('#temp-e').value = t.adulto?.empates ?? 0;
+        $('#temp-d').value = t.adulto?.derrotas ?? 0;
+        $('#temp-gols').value = t.adulto?.golsMarcados ?? 0;
+        $('#temp-ultimo').value = t.adulto?.ultimoJogo ?? '';
+        $('#temp-proximo').value = t.adulto?.proximoCompromisso ?? '';
+        $('#temp-base-badge').value = t.base?.statusBadge ?? '';
+        $('#temp-base-destaque').value = t.base?.destaque ?? '';
+        $('#temp-base-revelacoes').value = t.base?.revelacoes ?? '';
+        renderModalidades(t.modalidades || []);
+      }
+
+      function collectTemporada() {
+        const baseObj = state.files['temporada-atual.json'] || {};
+        return {
+          ...baseObj,
+          ano: Number($('#temp-ano').value),
+          kicker: $('#temp-kicker').value.trim(),
+          tituloSecao: $('#temp-titulo').value.trim(),
+          subtitulo: $('#temp-subtitulo').value.trim(),
+          adulto: {
+            ...(baseObj.adulto || {}),
+            statusBadge: $('#temp-adulto-badge').value.trim(),
+            vitorias: Number($('#temp-v').value || 0),
+            empates: Number($('#temp-e').value || 0),
+            derrotas: Number($('#temp-d').value || 0),
+            golsMarcados: Number($('#temp-gols').value || 0),
+            ultimoJogo: $('#temp-ultimo').value.trim(),
+            proximoCompromisso: $('#temp-proximo').value.trim(),
+          },
+          base: {
+            ...(baseObj.base || {}),
+            statusBadge: $('#temp-base-badge').value.trim(),
+            destaque: $('#temp-base-destaque').value.trim(),
+            revelacoes: $('#temp-base-revelacoes').value.trim(),
+          },
+          modalidades: collectModalidades(),
+        };
+      }
+
+      // ---- ABA 2: ATAS ----
+      function renderAtasList() {
+        const atas = state.files['linha-do-tempo.json'] || [];
+        const q = $('#atas-search').value.trim().toLowerCase();
+        const era = $('#atas-era-filter').value;
+        const container = $('#atas-list');
+        container.innerHTML = '';
+
+        const filtered = atas.filter((a) => {
+          if (era && a.era !== era) return false;
+          if (!q) return true;
+          const hay = `${a.codigo} ${a.ano} ${a.titulo} ${a.resumo}`.toLowerCase();
+          return hay.includes(q);
+        });
+
+        if (filtered.length === 0) {
+          container.innerHTML = '<p class="hint">Nenhuma ata encontrada para este filtro.</p>';
+          return;
+        }
+
+        filtered.forEach((ata) => {
+          const item = document.createElement('article');
+          item.className = `record-item${state.editingAtaId === ata.id ? ' is-active' : ''}`;
+
+          const meta = document.createElement('div');
+          meta.className = 'record-item__meta';
+          meta.textContent = `${ata.codigo} · ${ata.ano} · ${ata.eraLabel || ERA_LABELS[ata.era] || ata.era}`;
+
+          const title = document.createElement('h4');
+          title.className = 'record-item__title';
+          title.textContent = ata.titulo;
+
+          const sub = document.createElement('p');
+          sub.className = 'record-item__sub';
+          sub.textContent = ata.placar ? `Placar: ${ata.placar}` : ata.resumo;
+
+          const actions = document.createElement('div');
+          actions.className = 'record-item__actions';
+
+          const btnEdit = document.createElement('button');
+          btnEdit.type = 'button';
+          btnEdit.className = 'btn btn--sm';
+          btnEdit.textContent = 'Editar';
+          btnEdit.addEventListener('click', () => loadAtaIntoForm(ata));
+
+          const btnDel = document.createElement('button');
+          btnDel.type = 'button';
+          btnDel.className = 'btn btn--danger btn--sm';
+          btnDel.textContent = 'Excluir';
+          btnDel.addEventListener('click', () => {
+            openConfirm(`Excluir "${ata.codigo} — ${ata.titulo}" do Livro de Súmulas?`, async () => {
+              const next = (state.files['linha-do-tempo.json'] || []).filter((x) => x.id !== ata.id);
+              await apiFetch('/_admin/api/save', {
+                method: 'POST',
+                body: JSON.stringify({ arquivo: 'linha-do-tempo.json', conteudo: next }),
+              });
+              state.files['linha-do-tempo.json'] = next;
+              if (state.editingAtaId === ata.id) resetAtaForm();
+              renderAtasList();
+              await refreshGitStatus();
+              showToast('Ata removida com sucesso.');
+            });
+          });
+
+          actions.append(btnEdit, btnDel);
+          item.append(meta, title, sub, actions);
+          container.appendChild(item);
+        });
+      }
+
+      function updateAtaPhotoPreview() {
+        const val = $('#ata-foto').value.trim();
+        const img = $('#ata-foto-preview');
+        if (val) {
+          img.src = mediaSrc(val);
+          img.hidden = false;
+        } else {
+          img.hidden = true;
+          img.removeAttribute('src');
+        }
+      }
+
+      function loadAtaIntoForm(ata) {
+        state.editingAtaId = ata.id;
+        $('#form-ata-title').textContent = `Editando ${ata.codigo}`;
+        $('#ata-codigo').value = ata.codigo || '';
+        $('#ata-ano').value = ata.ano || '';
+        $('#ata-era').value = ata.era || 'retomada';
+        $('#ata-placar').value = ata.placar || '';
+        $('#ata-titulo').value = ata.titulo || '';
+        $('#ata-resumo').value = ata.resumo || '';
+        $('#ata-local').value = ata.fichaCompleta?.local || '';
+        $('#ata-contexto').value = ata.fichaCompleta?.contexto || '';
+        $('#ata-protagonistas').value = (ata.fichaCompleta?.protagonistas || []).join(', ');
+        $('#ata-texto').value = ata.fichaCompleta?.textoAta || '';
+        $('#ata-foto').value = ata.foto || '';
+        $('#ata-foto-alt').value = ata.fotoAlt || '';
+        $('#ata-foto-file').value = '';
+        updateAtaPhotoPreview();
+        renderAtasList();
+      }
+
+      function resetAtaForm() {
+        state.editingAtaId = null;
+        $('#form-ata-title').textContent = 'Nova Ata';
+        $('#form-ata').reset();
+        $('#ata-era').value = 'retomada';
+        $('#ata-ano').value = state.files['temporada-atual.json']?.ano || new Date().getFullYear();
+        updateAtaPhotoPreview();
+        renderAtasList();
+      }
+
+      // ---- ABA 3: APOIADORES ----
+      function updateApoiadorPreview() {
+        const val = $('#ap-logo').value.trim();
+        const img = $('#ap-logo-preview');
+        if (val) {
+          img.src = mediaSrc(val);
+          img.hidden = false;
+        } else {
+          img.hidden = true;
+          img.removeAttribute('src');
+        }
+      }
+
+      function renderApoiadores() {
+        const exists = Boolean(state.apoiadoresExists && Array.isArray(state.files['apoiadores.json']));
+        $('#apoiadores-missing').hidden = exists;
+        $('#apoiadores-workspace').hidden = !exists;
+        $('#btn-new-apoiador').hidden = !exists;
+        if (!exists) return;
+
+        const list = state.files['apoiadores.json'] || [];
+        const q = $('#apoiadores-search').value.trim().toLowerCase();
+        const container = $('#apoiadores-list');
+        container.innerHTML = '';
+
+        const indexed = list
+          .map((item, idx) => ({ item, idx }))
+          .filter(({ item }) => {
+            if (!q) return true;
+            return `${item.nome || ''} ${item.categoria || ''}`.toLowerCase().includes(q);
+          });
+
+        if (indexed.length === 0) {
+          container.innerHTML = '<p class="hint">Nenhum apoiador cadastrado ainda.</p>';
+          return;
+        }
+
+        indexed.forEach(({ item, idx }) => {
+          const card = document.createElement('article');
+          card.className = `record-item${state.editingApoiadorIdx === idx ? ' is-active' : ''}`;
+
+          const meta = document.createElement('div');
+          meta.className = 'record-item__meta';
+          meta.textContent = `${item.categoria || 'Apoiador'}${item.destaque ? ' · DESTAQUE' : ''}${item.placeholder ? ' · PLACEHOLDER' : ''}`;
+
+          const title = document.createElement('h4');
+          title.className = 'record-item__title';
+          title.textContent = item.nome || 'Sem nome';
+
+          const actions = document.createElement('div');
+          actions.className = 'record-item__actions';
+
+          const btnEdit = document.createElement('button');
+          btnEdit.type = 'button';
+          btnEdit.className = 'btn btn--sm';
+          btnEdit.textContent = 'Editar';
+          btnEdit.addEventListener('click', () => {
+            state.editingApoiadorIdx = idx;
+            $('#form-apoiador-title').textContent = `Editando ${item.nome}`;
+            $('#ap-nome').value = item.nome || '';
+            $('#ap-categoria').value = item.categoria || '';
+            $('#ap-instagram').value = item.instagram || '';
+            $('#ap-whatsapp').value = item.whatsapp || '';
+            $('#ap-destaque').checked = Boolean(item.destaque);
+            $('#ap-placeholder').checked = Boolean(item.placeholder);
+            $('#ap-logo').value = item.logo || '';
+            updateApoiadorPreview();
+            renderApoiadores();
+          });
+
+          const btnDel = document.createElement('button');
+          btnDel.type = 'button';
+          btnDel.className = 'btn btn--danger btn--sm';
+          btnDel.textContent = 'Excluir';
+          btnDel.addEventListener('click', () => {
+            openConfirm(`Remover o apoiador "${item.nome}"?`, async () => {
+              const next = (state.files['apoiadores.json'] || []).filter((_, i) => i !== idx);
+              await apiFetch('/_admin/api/save', {
+                method: 'POST',
+                body: JSON.stringify({ arquivo: 'apoiadores.json', conteudo: next }),
+              });
+              state.files['apoiadores.json'] = next;
+              resetApoiadorForm();
+              renderApoiadores();
+              await refreshGitStatus();
+              showToast('Apoiador removido.');
+            });
+          });
+
+          actions.append(btnEdit, btnDel);
+          card.append(meta, title, actions);
+          container.appendChild(card);
+        });
+      }
+
+      function resetApoiadorForm() {
+        state.editingApoiadorIdx = null;
+        $('#form-apoiador-title').textContent = 'Novo Apoiador';
+        $('#form-apoiador').reset();
+        updateApoiadorPreview();
+        renderApoiadores();
+      }
+
+      // ---- ABA 4: CLUBE & CONTATOS ----
+      function renderClube() {
+        const c = state.files['clube.json'] || {};
+        $('#clube-whatsapp').value = c.contatos?.whatsappNumero ?? '';
+        $('#clube-instagram').value = c.contatos?.instagramUrl ?? '';
+        $('#clube-email').value = c.contatos?.email ?? '';
+        $('#clube-mapa').value = c.mapaUrl ?? '';
+        $('#clube-presidente').value = c.presidenteAtual ?? '';
+        $('#clube-faixa').value = c.faixaEtariaConvenio ?? '';
+        $('#clube-nome').value = c.nome ?? '';
+        $('#clube-sigla').value = c.sigla ?? '';
+        $('#clube-cnpj').value = c.cnpj ?? '';
+        $('#clube-estadio').value = c.estadio ?? '';
+        $('#clube-sede').value = c.enderecoSede ?? '';
+        $('#clube-lema').value = c.lema ?? '';
+        $('#clube-hino-canto').value = c.hino?.cantoTorcida ?? '';
+        $('#clube-hino-refrao').value = c.hino?.refrao ?? '';
+      }
+
+      function collectClube() {
+        const baseObj = state.files['clube.json'] || {};
+        const whatsappDigits = $('#clube-whatsapp').value.replace(/\D+/g, '');
+        return {
+          ...baseObj,
+          nome: $('#clube-nome').value.trim(),
+          sigla: $('#clube-sigla').value.trim(),
+          cnpj: $('#clube-cnpj').value.trim(),
+          enderecoSede: $('#clube-sede').value.trim(),
+          estadio: $('#clube-estadio').value.trim(),
+          lema: $('#clube-lema').value.trim(),
+          presidenteAtual: $('#clube-presidente').value.trim(),
+          faixaEtariaConvenio: $('#clube-faixa').value.trim(),
+          mapaUrl: $('#clube-mapa').value.trim(),
+          hino: {
+            ...(baseObj.hino || {}),
+            cantoTorcida: $('#clube-hino-canto').value.trim(),
+            refrao: $('#clube-hino-refrao').value.trim(),
+          },
+          contatos: {
+            ...(baseObj.contatos || {}),
+            whatsappNumero: whatsappDigits,
+            instagramUrl: $('#clube-instagram').value.trim(),
+            email: $('#clube-email').value.trim(),
+          },
+        };
+      }
+
+      // ---- DIALOGS E TABS ----
+      function openConfirm(message, callback) {
+        state.confirmCallback = callback;
+        $('#dlg-confirm-msg').textContent = message;
+        $('#dlg-confirm').showModal();
+      }
+
+      function activateTab(tabName) {
+        document.querySelectorAll('[data-tab]').forEach((btn) => {
+          const active = btn.dataset.tab === tabName;
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
+          btn.tabIndex = active ? 0 : -1;
+        });
+        document.querySelectorAll('[data-panel]').forEach((panel) => {
+          panel.hidden = panel.dataset.panel !== tabName;
+        });
+      }
+
+      async function refreshGitStatus() {
+        const data = await apiFetch('/_admin/api/data');
+        state.git = data.git;
+        state.siteBase = data.siteBase || '/';
+        renderTopbar();
+      }
+
+      async function loadAll() {
+        const data = await apiFetch('/_admin/api/data');
+        state.siteBase = data.siteBase || '/';
+        state.git = data.git;
+        state.apoiadoresExists = data.apoiadoresExists;
+        state.files = data.files;
+
+        renderTopbar();
+        renderTemporada();
+        resetAtaForm();
+        renderApoiadores();
+        renderClube();
+      }
+
+      // Eventos de Abas + Teclado
+      const tabButtons = [...document.querySelectorAll('[data-tab]')];
+      tabButtons.forEach((btn, idx) => {
+        btn.addEventListener('click', () => activateTab(btn.dataset.tab));
+        btn.addEventListener('keydown', (e) => {
+          let nextIdx = null;
+          if (e.key === 'ArrowRight') nextIdx = (idx + 1) % tabButtons.length;
+          else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + tabButtons.length) % tabButtons.length;
+          else if (e.key === 'Home') nextIdx = 0;
+          else if (e.key === 'End') nextIdx = tabButtons.length - 1;
+          if (nextIdx !== null) {
+            e.preventDefault();
+            tabButtons[nextIdx].focus();
+            activateTab(tabButtons[nextIdx].dataset.tab);
+          }
+        });
+      });
+
+      document.querySelectorAll('[data-close-dlg]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const dlg = document.getElementById(btn.dataset.closeDlg);
+          if (dlg) dlg.close();
+        });
+      });
+
+      $('#btn-confirm-yes').addEventListener('click', async () => {
+        $('#dlg-confirm').close();
+        if (state.confirmCallback) {
+          try {
+            await state.confirmCallback();
+          } catch (err) {
+            showToast(err.message, 'err');
+          } finally {
+            state.confirmCallback = null;
+          }
+        }
+      });
+
+      // Eventos Aba 1
+      $('#btn-add-modalidade').addEventListener('click', () => {
+        const list = collectModalidades();
+        list.push('Nova modalidade esportiva');
+        renderModalidades(list);
+      });
+
+      $('#btn-save-temporada').addEventListener('click', async () => {
+        try {
+          if (!$('#form-temporada').reportValidity()) return;
+          const conteudo = collectTemporada();
+          await apiFetch('/_admin/api/save', {
+            method: 'POST',
+            body: JSON.stringify({ arquivo: 'temporada-atual.json', conteudo }),
+          });
+          state.files['temporada-atual.json'] = conteudo;
+          await refreshGitStatus();
+          showToast('Temporada salva! A home foi atualizada.');
+        } catch (err) {
+          showToast(err.message, 'err');
+        }
+      });
+
+      $('#btn-open-archive').addEventListener('click', () => {
+        const t = collectTemporada();
+        const v = t.adulto.vitorias;
+        const e = t.adulto.empates;
+        const d = t.adulto.derrotas;
+        $('#archive-summary').textContent =
+          `Encerrando a temporada ${t.ano} (${v}V · ${e}E · ${d}D). Uma ata oficial será gravada no Livro de Súmulas e a home será preparada para o próximo ano.`;
+        $('#arch-novo-ano').value = t.ano + 1;
+        $('#arch-placar').value = `${v}V · ${e}E · ${d}D`;
+        $('#arch-titulo').value = `Balanço oficial da temporada ${t.ano}`;
+        $('#arch-local').value = t.adulto.proximoCompromisso || 'Estádio Municipal Jaime Afonso dos Reis, Perdizes/MG';
+        $('#arch-protagonistas').value = '';
+        $('#arch-resumo').value = `${t.adulto.ultimoJogo}. ${t.base.destaque || ''}`.trim();
+        $('#arch-texto').value = `${t.adulto.ultimoJogo}. Base: ${t.base.destaque || '—'}. ${t.base.revelacoes || ''}`.trim();
+        $('#dlg-archive').showModal();
+      });
+
+      $('#form-archive').addEventListener('submit', async (ev) => {
+        ev.preventDefault();
+        try {
+          const res = await apiFetch('/_admin/api/archive-season', {
+            method: 'POST',
+            body: JSON.stringify({
+              novoAno: Number($('#arch-novo-ano').value),
+              placar: $('#arch-placar').value.trim() || null,
+              tituloCampanha: $('#arch-titulo').value.trim(),
+              local: $('#arch-local').value.trim(),
+              protagonistas: $('#arch-protagonistas').value,
+              resumoHistorico: $('#arch-resumo').value.trim(),
+              textoAta: $('#arch-texto').value.trim(),
+            }),
+          });
+          $('#dlg-archive').close();
+          await loadAll();
+          showToast(`Temporada arquivada em ${res.ataCriada.codigo}! Novo ano: ${res.temporadaAtual.ano}.`);
+        } catch (err) {
+          showToast(err.message, 'err');
+        }
+      });
+
+      // Eventos Aba 2
+      $('#atas-search').addEventListener('input', renderAtasList);
+      $('#atas-era-filter').addEventListener('change', renderAtasList);
+      $('#btn-new-ata').addEventListener('click', resetAtaForm);
+      $('#btn-cancel-ata').addEventListener('click', resetAtaForm);
+      $('#ata-foto').addEventListener('input', updateAtaPhotoPreview);
+
+      $('#ata-foto-file').addEventListener('change', async (ev) => {
+        const file = ev.target.files?.[0];
+        if (!file) return;
+        try {
+          showToast('Otimizando e enviando foto da ata...');
+          const res = await uploadMedia(file, 'public/media/atas');
+          $('#ata-foto').value = res.path;
+          updateAtaPhotoPreview();
+          await refreshGitStatus();
+          showToast(`Foto salva em ${res.path}`);
+        } catch (err) {
+          showToast(err.message, 'err');
+        }
+      });
+
+      $('#form-ata').addEventListener('submit', async (ev) => {
+        ev.preventDefault();
+        try {
+          const atas = [...(state.files['linha-do-tempo.json'] || [])];
+          const existingIdx = state.editingAtaId
+            ? atas.findIndex((a) => a.id === state.editingAtaId)
+            : -1;
+          const original = existingIdx >= 0 ? atas[existingIdx] : {};
+
+          const ano = Number($('#ata-ano').value);
+          const era = $('#ata-era').value;
+          const eraLabel =
+            original.era === era && original.eraLabel
+              ? original.eraLabel
+              : ERA_LABELS[era] || era;
+
+          let id = original.id;
+          if (!id) {
+            const ids = new Set(atas.map((a) => String(a.id)));
+            id = String(ano);
+            let n = 2;
+            while (ids.has(id)) {
+              id = `${ano}-${n}`;
+              n += 1;
+            }
+          }
+
+          const protagonistas = $('#ata-protagonistas').value
+            .split(',')
+            .map((p) => p.trim())
+            .filter(Boolean);
+
+          const ataObj = {
+            ...original,
+            id,
+            codigo: $('#ata-codigo').value.trim(),
+            era,
+            eraLabel,
+            ano,
+            titulo: $('#ata-titulo').value.trim(),
+            placar: $('#ata-placar').value.trim() || null,
+            resumo: $('#ata-resumo').value.trim(),
+            fichaCompleta: {
+              ...(original.fichaCompleta || {}),
+              local: $('#ata-local').value.trim() || 'Perdizes/MG',
+              contexto: $('#ata-contexto').value.trim(),
+              protagonistas,
+              textoAta: $('#ata-texto').value.trim(),
+            },
+            foto: $('#ata-foto').value.trim() || null,
+          };
+
+          const fotoAlt = $('#ata-foto-alt').value.trim();
+          if (fotoAlt) ataObj.fotoAlt = fotoAlt;
+          else delete ataObj.fotoAlt;
+
+          if (existingIdx >= 0) {
+            atas[existingIdx] = ataObj;
+          } else {
+            // Insere respeitando ordenação ascendente
+            let pos = atas.length;
+            for (let i = 0; i < atas.length; i += 1) {
+              if (Number(atas[i].ano) > ano) {
+                pos = i;
+                break;
+              }
+            }
+            atas.splice(pos, 0, ataObj);
+          }
+
+          await apiFetch('/_admin/api/save', {
+            method: 'POST',
+            body: JSON.stringify({ arquivo: 'linha-do-tempo.json', conteudo: atas }),
+          });
+          state.files['linha-do-tempo.json'] = atas;
+          loadAtaIntoForm(ataObj);
+          await refreshGitStatus();
+          showToast(`${ataObj.codigo} salva com sucesso.`);
+        } catch (err) {
+          showToast(err.message, 'err');
+        }
+      });
+
+      // Eventos Aba 3
+      $('#apoiadores-search').addEventListener('input', renderApoiadores);
+      $('#btn-new-apoiador').addEventListener('click', resetApoiadorForm);
+      $('#btn-cancel-apoiador').addEventListener('click', resetApoiadorForm);
+      $('#ap-logo').addEventListener('input', updateApoiadorPreview);
+
+      $('#btn-init-apoiadores').addEventListener('click', async () => {
+        try {
+          await apiFetch('/_admin/api/save', {
+            method: 'POST',
+            body: JSON.stringify({ arquivo: 'apoiadores.json', conteudo: [] }),
+          });
+          state.apoiadoresExists = true;
+          state.files['apoiadores.json'] = [];
+          renderApoiadores();
+          await refreshGitStatus();
+          showToast('Arquivo apoiadores.json inicializado.');
+        } catch (err) {
+          showToast(err.message, 'err');
+        }
+      });
+
+      $('#ap-logo-file').addEventListener('change', async (ev) => {
+        const file = ev.target.files?.[0];
+        if (!file) return;
+        try {
+          showToast('Enviando logo do apoiador...');
+          const res = await uploadMedia(file, 'public/media/apoiadores');
+          $('#ap-logo').value = res.path;
+          updateApoiadorPreview();
+          await refreshGitStatus();
+          showToast(`Logo salva em ${res.path}`);
+        } catch (err) {
+          showToast(err.message, 'err');
+        }
+      });
+
+      $('#form-apoiador').addEventListener('submit', async (ev) => {
+        ev.preventDefault();
+        try {
+          const list = [...(state.files['apoiadores.json'] || [])];
+          const idx = state.editingApoiadorIdx;
+          const original = idx !== null && list[idx] ? list[idx] : {};
+          const obj = {
+            ...original,
+            nome: $('#ap-nome').value.trim(),
+            categoria: $('#ap-categoria').value.trim(),
+            instagram: $('#ap-instagram').value.trim(),
+            whatsapp: $('#ap-whatsapp').value.replace(/\D+/g, ''),
+            destaque: $('#ap-destaque').checked,
+            placeholder: $('#ap-placeholder').checked,
+            logo: $('#ap-logo').value.trim() || null,
+          };
+
+          if (idx !== null && list[idx]) list[idx] = obj;
+          else list.push(obj);
+
+          await apiFetch('/_admin/api/save', {
+            method: 'POST',
+            body: JSON.stringify({ arquivo: 'apoiadores.json', conteudo: list }),
+          });
+          state.files['apoiadores.json'] = list;
+          resetApoiadorForm();
+          await refreshGitStatus();
+          showToast('Apoiador salvo com sucesso.');
+        } catch (err) {
+          showToast(err.message, 'err');
+        }
+      });
+
+      // Eventos Aba 4
+      $('#btn-save-clube').addEventListener('click', async () => {
+        try {
+          if (!$('#form-clube').reportValidity()) return;
+          const conteudo = collectClube();
+          await apiFetch('/_admin/api/save', {
+            method: 'POST',
+            body: JSON.stringify({ arquivo: 'clube.json', conteudo }),
+          });
+          state.files['clube.json'] = conteudo;
+          await refreshGitStatus();
+          showToast('Dados do clube e contatos salvos.');
+        } catch (err) {
+          showToast(err.message, 'err');
+        }
+      });
+
+      // Publicar no GitHub
+      $('#btn-open-publish').addEventListener('click', async () => {
+        try {
+          await refreshGitStatus();
+        } catch {
+          // Segue com o estado atual em cache
+        }
+        const isMain = state.git.branch === 'main';
+        const now = new Date();
+        const stamp = [
+          now.getFullYear(),
+          String(now.getMonth() + 1).padStart(2, '0'),
+          String(now.getDate()).padStart(2, '0'),
+          '-',
+          String(now.getHours()).padStart(2, '0'),
+          String(now.getMinutes()).padStart(2, '0'),
+        ].join('');
+        const suggested = `content/atualizacao-${stamp}`;
+
+        $('#pub-main-warning').hidden = !isMain;
+        $('#pub-create-branch').checked = isMain;
+        $('#pub-suggested-branch').textContent = suggested;
+        $('#pub-status-preview').textContent =
+          state.git.status || 'Nenhuma alteração pendente detectada.';
+        $('#pub-output').hidden = true;
+        $('#pub-output').textContent = '';
+        $('#dlg-publish').showModal();
+      });
+
+      $('#form-publish').addEventListener('submit', async (ev) => {
+        ev.preventDefault();
+        const btn = $('#btn-submit-publish');
+        const outEl = $('#pub-output');
+        btn.disabled = true;
+        outEl.hidden = false;
+        outEl.textContent = 'Executando git add, commit e push...';
+
+        const isMain = state.git.branch === 'main';
+        const novaBranch =
+          isMain && $('#pub-create-branch').checked
+            ? $('#pub-suggested-branch').textContent.trim()
+            : '';
+
+        try {
+          const res = await apiFetch('/_admin/api/publish', {
+            method: 'POST',
+            body: JSON.stringify({
+              mensagemCommit: $('#pub-commit-msg').value.trim(),
+              novaBranch: novaBranch || undefined,
+            }),
+          });
+          outEl.textContent = res.output || `Publicado em origin/${res.branch}`;
+          await refreshGitStatus();
+          showToast(`Publicado na branch ${res.branch}!`);
+        } catch (err) {
+          const details = err.payload?.output ? `\n${err.payload.output}` : '';
+          outEl.textContent = `${err.message}${details}`;
+          showToast(err.message, 'err');
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      loadAll().catch((err) => {
+        showToast(`Erro ao iniciar painel: ${err.message}`, 'err');
+      });
+    </script>
+  </body>
+</html>
