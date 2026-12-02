@@ -1,6 +1,6 @@
 import { defineConfig } from 'astro/config';
 
-const site = process.env.SITE_URL || 'alvoradaec.com.br';
+const site = process.env.SITE_URL || 'https://alvoradaec.com.br';
 const base = process.env.BASE_PATH ?? '/';
 
 export default defineConfig({
