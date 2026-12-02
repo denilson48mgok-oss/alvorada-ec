@@ -112,6 +112,28 @@ export interface Retomada {
   faq: { pergunta: string; resposta: string }[];
 }
 
+export interface TemporadaAtual {
+  ano: number;
+  kicker: string;
+  tituloSecao: string;
+  subtitulo: string;
+  adulto: {
+    statusBadge: string;
+    vitorias: number;
+    empates: number;
+    derrotas: number;
+    golsMarcados: number;
+    ultimoJogo: string;
+    proximoCompromisso: string;
+  };
+  base: {
+    statusBadge: string;
+    destaque: string;
+    revelacoes: string;
+  };
+  modalidades: string[];
+}
+
 export interface Capitulo { titulo: string; tempo: string; segundos: number }
 
 export interface Podcast {

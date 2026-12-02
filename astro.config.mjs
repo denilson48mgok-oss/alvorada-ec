@@ -1,4 +1,5 @@
 import { defineConfig } from 'astro/config';
+import { adminPlugin } from './tools/admin-plugin.mjs';
 
 const site = process.env.SITE_URL || 'https://alvoradaec.com.br';
 const base = process.env.BASE_PATH ?? '/';
@@ -12,5 +13,8 @@ export default defineConfig({
   build: {
     assets: '_astro',
     inlineStylesheets: 'auto',
+  },
+  vite: {
+    plugins: [adminPlugin({ base })],
   },
 });

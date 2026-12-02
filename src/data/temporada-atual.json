@@ -1,0 +1,25 @@
+{
+  "ano": 2026,
+  "kicker": "Retomada 2025–2026",
+  "tituloSecao": "De volta ao campo e à cidade",
+  "subtitulo": "Sob a presidência de Samir, autor do último gol da história do Tubal Vilela em 2006, o Alvorada voltou a campo em 2025–2026 com elenco adulto prata da casa, a primeira categoria de base de sua história e a expansão anunciada para novas modalidades em Perdizes.",
+  "adulto": {
+    "statusBadge": "Invicto",
+    "vitorias": 5,
+    "empates": 1,
+    "derrotas": 0,
+    "golsMarcados": 0,
+    "ultimoJogo": "6 primeiros amistosos invictos (5V, 1E vs Pedrinópolis)",
+    "proximoCompromisso": "Estádio Municipal Jaime Afonso dos Reis"
+  },
+  "base": {
+    "statusBadge": "Categorias de Base Inéditas",
+    "destaque": "Vice-campeã invicta da Liga União (decisão nos pênaltis)",
+    "revelacoes": "3 atletas encaminhados à base do Uberaba Sport Club"
+  },
+  "modalidades": [
+    "Futebol Amador Adulto",
+    "Categorias de Base (9 a 17 anos)",
+    "Novos Projetos Multiesportivos (Convênio Municipal 9 a 59 anos)"
+  ]
+}
