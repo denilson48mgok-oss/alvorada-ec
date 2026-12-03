@@ -3,13 +3,13 @@ import '@fontsource/barlow-condensed/latin-700.css';
 import '@fontsource/barlow-condensed/latin-800.css';
 import '@fontsource/newsreader/latin-400.css';
 import '@fontsource/newsreader/latin-400-italic.css';
-import '@fontsource/newsreader/latin-500.css';
-import '@fontsource/newsreader/latin-500-italic.css';
 import '@fontsource/dm-sans/latin-400.css';
 import '@fontsource/dm-sans/latin-500.css';
 import '@fontsource/dm-sans/latin-700.css';
 import '@fontsource/jetbrains-mono/latin-400.css';
 import '@fontsource/jetbrains-mono/latin-500.css';
+import barlowBoldUrl from '@fontsource/barlow-condensed/files/barlow-condensed-latin-700-normal.woff2?url';
+import dmSansRegularUrl from '@fontsource/dm-sans/files/dm-sans-latin-400-normal.woff2?url';
 import '../styles/reset.css';
 import '../styles/tokens.css';
 import '../styles/layout.css';
@@ -67,6 +67,8 @@ const schemaOrg = {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <link rel="preload" href={barlowBoldUrl} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={dmSansRegularUrl} as="font" type="font/woff2" crossorigin />
     <meta name="theme-color" content="#6E1423" />
     <title>{title}</title>
     <meta name="description" content={description} />
