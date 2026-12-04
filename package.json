@@ -12,6 +12,7 @@
     "verify": "node scripts/verify-site.mjs"
   },
   "dependencies": {
+    "@astrojs/sitemap": "^3.7.7",
     "@fontsource/barlow-condensed": "^5.0.0",
     "@fontsource/dm-sans": "^5.0.0",
     "@fontsource/jetbrains-mono": "^5.0.0",
